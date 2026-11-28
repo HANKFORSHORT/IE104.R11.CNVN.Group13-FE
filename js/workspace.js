@@ -61,12 +61,10 @@
   }
 
   function phase() {
-    if (kind === "gym" || startedAt) {
-      if (!startedAt) return "ready";
-      return Date.now() < startedAt + duration ? "running" : "ended";
-    }
+    if (startedAt) return Date.now() < startedAt + duration ? "running" : "ended";
+    if (kind === "gym") return "ready";
     const now = Date.now() + offset;
-    return now < officialStart ? "upcoming" : now < officialStart + duration ? "running" : "ended";
+    return now < officialStart ? "upcoming" : now < officialStart + duration ? "running" : "practice";
   }
 
   function blocked() {
@@ -86,9 +84,15 @@
     const start = startedAt || officialStart;
     const now = (startedAt || kind === "gym") ? Date.now() : Date.now() + offset;
     $("wsState").dataset.state = state === "ready" ? "upcoming" : state;
-    $("wsState").textContent = { ready: "Ready to practice", upcoming: "Not started", running: "Running", ended: "Finished" }[state];
-    $("wsClockLabel").textContent = state === "ready" ? "Duration" : state === "upcoming" ? "Starts in" : state === "running" ? "Time left" : "Session ended";
-    $("wsClock").textContent = formatTime(state === "ready" ? duration : state === "upcoming" ? start - now : state === "running" ? start + duration - now : 0);
+    $("wsState").textContent = {
+      ready: "Ready to practice", upcoming: "Not started",
+      running: startedAt ? "Virtual run active" : "Running",
+      practice: "Practice available", ended: "Virtual run finished"
+    }[state];
+    $("wsClockLabel").textContent = state === "ready" || state === "practice" ? "Virtual run duration" :
+      state === "upcoming" ? "Starts in" : state === "running" ? "Time left" : "Virtual run ended";
+    $("wsClock").textContent = formatTime(state === "ready" || state === "practice" ? duration :
+      state === "upcoming" ? start - now : state === "running" ? start + duration - now : 0);
     const progress = state === "ended" ? 100 : state === "running" ? Math.min(100, Math.max(0, (now - start) / duration * 100)) : 0;
     $("wsBar").style.width = progress + "%";
   }
@@ -170,7 +174,7 @@
 
   function renderParticipation() {
     const state = phase();
-    const practice = kind === "gym" || startedAt || state === "ended";
+    const practice = kind === "gym" || startedAt || state === "practice";
     $("wsPart").textContent = practice ? state === "ready" ? "Not started" : state === "running" ? "Virtual practice" : "Practice available" : isRegistered() ? "Registered" : "Not registered";
     const button = $("wsRegister");
     button.textContent = practice ? startedAt ? "Restart virtual run" : "Start virtual run" : isRegistered() ? "Cancel registration" : "Register for round";
@@ -211,7 +215,7 @@
   });
   $("wsRegister").addEventListener("click", function () {
     if (!AstraAuth.requireLogin()) return;
-    if (kind === "gym" || startedAt || phase() === "ended") {
+    if (kind === "gym" || startedAt || phase() === "practice") {
       $("wsVirtualTitle").textContent = startedAt ? "Restart virtual run?" : "Start virtual run?";
       $("wsVirtualDescription").textContent = (startedAt ? "Restart" : "Start") + " a " + sets.durationLabel(set.duration) + " practice session for " + set.title + ". Your saved code is kept.";
       AstraUI.openDialog($("wsVirtualDialog"), $("wsRegister"));
