@@ -226,7 +226,7 @@
         list.insertBefore(card, list.querySelector("[data-filter-empty]"));
       });
       status.textContent = "";
-      document.querySelector("[data-filter-apply]").click();
+      list.dispatchEvent(new Event("astra:filter-refresh"));
     } catch (error) {
       status.textContent = errorMessage(error);
       list.querySelector("[data-filter-empty]").hidden = true;
