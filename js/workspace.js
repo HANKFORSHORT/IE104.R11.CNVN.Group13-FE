@@ -145,7 +145,9 @@
           (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
         const page = await AstraAPI.request(path);
         if (!page || !Array.isArray(page.items)) throw new Error("Invalid submission response.");
-        rows.push(...page.items);
+        rows.push(...page.items.map(function (item) {
+          return { ...item, maxScore: item.maxScore ?? item.max_score ?? null };
+        }));
         cursor = page.nextCursor || null;
         if (cursor && seen.has(cursor)) throw new Error("Submission pages repeated.");
         if (cursor) seen.add(cursor);

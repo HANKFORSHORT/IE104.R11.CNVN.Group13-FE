@@ -176,8 +176,7 @@
       badge.className = "badge pd-verdict pd-verdict-" + (verdict || status);
       const verdictNames = { AC: "Accepted", WA: "Wrong Answer", TLE: "Time Limit Exceeded", MLE: "Memory Limit Exceeded", RE: "Runtime Error", CE: "Compilation Error", IE: "Judge Error" };
       const stateLabel = status === "queued" || status === "pending" ? "Pending" : status === "running" ? "Running" : status === "failed" && !verdict ? "Failed" : (verdictNames[verdict] || verdict || status);
-      const maxScore = submission.maxScore ?? submission.max_score ?? 100;
-      badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/" + maxScore : "");
+      badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/" + (submission.maxScore ?? 100) : "");
       statusCell.appendChild(badge);
       const runtimeCell = document.createElement("td");
       runtimeCell.textContent = formatRuntime(submission.runtimeMs);
@@ -201,7 +200,9 @@
         const path = "/api/v1/me/submissions?limit=100" +
           (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
         const page = await AstraAPI.request(path);
-        matching.push(...page.items.filter(function (item) { return item.problemSlug === slug; }));
+        matching.push(...page.items.filter(function (item) { return item.problemSlug === slug; }).map(function (item) {
+          return { ...item, maxScore: item.maxScore ?? item.max_score ?? null };
+        }));
         cursor = page.nextCursor;
       } while (cursor);
       submissions = matching;

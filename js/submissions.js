@@ -39,7 +39,11 @@
   }
   function scoreLabel(item) {
     if (item.score == null) return "—";
-    return item.score + "/" + (item.maxScore ?? item.max_score ?? 100);
+    return item.score + "/" + (item.maxScore ?? 100);
+  }
+
+  function normalizeSubmission(item) {
+    return { ...item, maxScore: item.maxScore ?? item.max_score ?? null };
   }
 
   function showSubmission(item, trigger) {
@@ -112,7 +116,7 @@
         const path = "/api/v1/me/submissions" +
           (cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
         const page = await AstraAPI.request(path);
-        page.items.forEach(append);
+        page.items.map(normalizeSubmission).forEach(append);
         total += page.items.length;
         cursor = page.nextCursor;
         more.hidden = !cursor;
