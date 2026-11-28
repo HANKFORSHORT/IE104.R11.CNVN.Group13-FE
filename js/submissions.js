@@ -28,6 +28,16 @@
   const date = (value) => new Date(value).toLocaleString("en-GB", {
     dateStyle: "medium", timeStyle: "short"
   });
+  function formatRuntime(value) {
+    const ms = Number(value);
+    return value == null || !Number.isFinite(ms) || ms < 0 ? "—" : ms.toLocaleString() + " ms";
+  }
+  function formatMemory(value) {
+    const kb = Number(value);
+    if (value == null || !Number.isFinite(kb) || kb < 0) return "—";
+    return kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb.toLocaleString() + " KB";
+  }
+
   function showSubmission(item, trigger) {
     selected = item;
     document.getElementById("submissionTitle").textContent = item.problemTitle;
@@ -40,6 +50,8 @@
     document.getElementById("submissionMetrics").replaceChildren(
       cell("Submitted", date(item.submittedAt)),
       cell("Language", item.language),
+      cell("Runtime", formatRuntime(item.runtimeMs)),
+      cell("Memory", formatMemory(item.memoryKb)),
       cell("Source size", item.sizeBytes + " B"),
       cell("Submission ID", item.id)
     );

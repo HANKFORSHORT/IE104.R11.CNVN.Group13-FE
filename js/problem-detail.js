@@ -142,6 +142,16 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
+  function formatRuntime(value) {
+    const ms = Number(value);
+    return value == null || !Number.isFinite(ms) || ms < 0 ? "—" : ms.toLocaleString() + " ms";
+  }
+  function formatMemory(value) {
+    const kb = Number(value);
+    if (value == null || !Number.isFinite(kb) || kb < 0) return "—";
+    return kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb.toLocaleString() + " KB";
+  }
+
   function renderSubmissions() {
     const list = document.getElementById("pd-submission-list");
     list.replaceChildren();
@@ -168,7 +178,11 @@
       const stateLabel = status === "queued" || status === "pending" ? "Pending" : status === "running" ? "Running" : status === "failed" && !verdict ? "Failed" : (verdictNames[verdict] || verdict || status);
       badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/100" : "");
       statusCell.appendChild(badge);
-      row.append(timeCell, languageCell, statusCell);
+      const runtimeCell = document.createElement("td");
+      runtimeCell.textContent = formatRuntime(submission.runtimeMs);
+      const memoryCell = document.createElement("td");
+      memoryCell.textContent = formatMemory(submission.memoryKb);
+      row.append(timeCell, languageCell, statusCell, runtimeCell, memoryCell);
       list.appendChild(row);
     });
   }
