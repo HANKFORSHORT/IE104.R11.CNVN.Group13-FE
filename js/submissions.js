@@ -100,7 +100,7 @@
         total += page.items.length;
         cursor = page.nextCursor;
         more.hidden = !cursor;
-        empty.hidden = total > 0;
+        list.dispatchEvent(new Event("astra:filter-refresh"));
         document.getElementById("submissionCount").textContent =
           total + " submission" + (total === 1 ? "" : "s") + (cursor ? " loaded" : "");
         return true;
