@@ -445,3 +445,9 @@
     height: 320px;
   }
 }
+
+/* Online judge result badges in the submissions table. */
+.pd-verdict { display: inline-block; white-space: nowrap; }
+.pd-verdict-AC { background: rgba(70, 209, 138, .16); color: var(--teal, #46d18a); }
+.pd-verdict-WA, .pd-verdict-TLE, .pd-verdict-MLE, .pd-verdict-RE, .pd-verdict-CE, .pd-verdict-IE, .pd-verdict-failed { background: rgba(220, 100, 80, .16); color: var(--orange, #e98b68); }
+.pd-verdict-queued, .pd-verdict-pending, .pd-verdict-running { background: rgba(211, 173, 92, .18); color: var(--sandy, #d3ad5c); }

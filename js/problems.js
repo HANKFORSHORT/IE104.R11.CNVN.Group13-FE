@@ -166,6 +166,7 @@
 
   filterForm.addEventListener("submit", function (e) {
     e.preventDefault();
+    applyFilters();
   });
   searchInput.addEventListener("input", applyFilters);
   topicSelect.addEventListener("change", applyFilters);

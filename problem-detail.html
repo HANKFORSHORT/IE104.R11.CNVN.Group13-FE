@@ -9,9 +9,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/problems.css" />
   <link rel="stylesheet" href="css/problem-detail.css" />
-
   <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
   <script src="js/session.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/problem-detail.js" defer></script>
@@ -77,7 +75,7 @@
         <section id="submit" class="card pd-panel" aria-labelledby="pd-submit-title" data-problem-panel hidden>
           <h2 id="pd-submit-title" tabindex="-1">Submit a solution</h2>
           <p id="pd-submit-problem-label">...</p>
-          <p class="pd-notice">Practice mode: submissions are saved in this browser. They are not sent to an online judge or graded.</p>
+          <p class="pd-notice">Submissions are sent to Astra and judged online.</p>
 
           <form data-requires-auth id="pd-submit-form" novalidate>
             <div class="pd-form-row">
@@ -118,15 +116,15 @@
             <h2 id="pd-submissions-title" tabindex="-1">My submissions</h2>
             <a href="#submit" class="btn btn-secondary btn-sm" data-requires-auth>New submission</a>
           </div>
-          <p>Submissions saved for this problem in this browser. No judging results are available in practice mode.</p>
+          <p>Your submissions for this problem are synced with your Astra account.</p>
           <div id="pd-submissions-empty" class="pd-empty">
             <h3>No submissions yet</h3>
-            <p>Prepare your solution and save your first submission.</p>
+            <p>Submit a solution to see its judging result here.</p>
             <a href="#submit" class="btn btn-primary btn-sm" data-requires-auth>Submit a solution</a>
           </div>
           <div id="pd-submissions-table" class="table-wrap" hidden>
             <table class="data-table pd-submissions-table">
-              <caption class="pd-helper">Up to 20 recent submissions are kept on this device. Download source code to keep a copy.</caption>
+              <caption class="pd-helper">Recent submissions from your account. Download source code to keep a copy.</caption>
               <thead><tr><th scope="col">Submitted</th><th scope="col">Language</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
               <tbody id="pd-submission-list"></tbody>
             </table>

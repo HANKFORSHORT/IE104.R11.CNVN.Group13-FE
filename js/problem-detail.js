@@ -4,12 +4,12 @@
 
   const MAX_BYTES = 256 * 1024;
   const LANGUAGES = {
-    cpp20: { label: "C++20", extension: ".cpp" },
-    python3: { label: "Python 3", extension: ".py" },
-    java21: { label: "Java 21", extension: ".java" },
-    rust: { label: "Rust", extension: ".rs" }
+    "g++-15-cpp20": { label: "C++20", extension: ".cpp" },
+    "python-3.14": { label: "Python 3", extension: ".py" },
+    "openjdk-25": { label: "Java", extension: ".java" },
+    "rust-1.93": { label: "Rust", extension: ".rs" }
   };
-  const FILE_LANGUAGES = { cpp: "cpp20", cc: "cpp20", cxx: "cpp20", py: "python3", java: "java21", rs: "rust" };
+  const FILE_LANGUAGES = { cpp: "g++-15-cpp20", cc: "g++-15-cpp20", cxx: "g++-15-cpp20", py: "python-3.14", java: "openjdk-25", rs: "rust-1.93" };
 
   const searchParams = new URLSearchParams(location.search);
   const slug = searchParams.get("slug") || searchParams.get("problem");
@@ -33,6 +33,11 @@
   let draftDirty = false;
   let releaseTab = false;
   let loadingFile = false;
+  let submissions = [];
+  let fetchingSubmissions = false;
+  let pollingTimer;
+  const apiBase = window.CONFIG.API_BASE_URL;
+  const requestTimeout = window.CONFIG.REQUEST_TIMEOUT || 60000;
 
   function readStore(key, fallback) {
     try {
@@ -47,7 +52,6 @@
   const owner = session ? session.identifier : "guest";
   const storePrefix = "astra.problem." + encodeURIComponent(slug) + "." + encodeURIComponent(owner);
   const DRAFT_KEY = storePrefix + ".draft";
-  const SUBMISSIONS_KEY = storePrefix + ".submissions";
 
   function byteLength(text) {
     return new Blob([text]).size;
@@ -119,23 +123,12 @@
       if (link.dataset.problemNav === section) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (section === "submissions") renderSubmissions();
+    if (section === "submissions") loadSubmissions();
     if (shouldFocus) {
       const heading = document.querySelector("#" + section + " h2");
       heading.focus({ preventScroll: true });
       document.querySelector(".pd-tabs").scrollIntoView({ block: "start" });
     }
-  }
-
-  function readSubmissions() {
-    if (!AstraAuth.isLoggedIn()) return [];
-    const stored = readStore(SUBMISSIONS_KEY, []);
-    if (!Array.isArray(stored)) return [];
-    return stored.filter(function (item) {
-      return item && typeof item.language === "string" && typeof item.code === "string" &&
-        byteLength(item.code) <= MAX_BYTES && Number.isFinite(item.createdAt) &&
-        !Number.isNaN(new Date(item.createdAt).getTime());
-    }).slice(0, 20);
   }
 
   function downloadCode(code, languageId) {
@@ -151,38 +144,66 @@
   }
 
   function renderSubmissions() {
-    const submissions = readSubmissions();
     const list = document.getElementById("pd-submission-list");
     list.replaceChildren();
     document.getElementById("pd-submissions-empty").hidden = submissions.length > 0;
     document.getElementById("pd-submissions-table").hidden = submissions.length === 0;
 
     submissions.forEach(function (submission) {
-      const langLabel = LANGUAGES[submission.language] ? LANGUAGES[submission.language].label : submission.language;
+      const langLabel = submission.languageName || (LANGUAGES[submission.language] ? LANGUAGES[submission.language].label : submission.language);
       const row = document.createElement("tr");
       const timeCell = document.createElement("td");
       const time = document.createElement("time");
-      time.dateTime = new Date(submission.createdAt).toISOString();
-      time.textContent = new Date(submission.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+      const submittedAt = new Date(submission.submittedAt || submission.submitted_at || submission.createdAt);
+      time.dateTime = submittedAt.toISOString();
+      time.textContent = submittedAt.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
       timeCell.appendChild(time);
       const languageCell = document.createElement("td");
       languageCell.textContent = langLabel;
       const statusCell = document.createElement("td");
-      statusCell.textContent = "Saved locally · not judged";
+      const status = String(submission.status || "pending").toLowerCase();
+      const verdict = String(submission.verdict || (status === "failed" ? "IE" : "")).toUpperCase();
+      const badge = document.createElement("span");
+      badge.className = "badge pd-verdict pd-verdict-" + (verdict || status);
+      const verdictNames = { AC: "Accepted", WA: "Wrong Answer", TLE: "Time Limit Exceeded", MLE: "Memory Limit Exceeded", RE: "Runtime Error", CE: "Compilation Error", IE: "Judge Error" };
+      const stateLabel = status === "queued" || status === "pending" ? "Pending" : status === "running" ? "Running" : status === "failed" && !verdict ? "Failed" : (verdictNames[verdict] || verdict || status);
+      badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/100" : "");
+      statusCell.appendChild(badge);
       const sourceCell = document.createElement("td");
       const download = document.createElement("button");
       download.type = "button";
       download.className = "pd-text-button";
       download.textContent = "Download";
       download.setAttribute("aria-label", "Download " + langLabel + " source submitted " + time.textContent);
-      download.addEventListener("click", function () { downloadCode(submission.code, submission.language); });
+      if (submission.code || submission.source_code) download.addEventListener("click", function () { downloadCode(submission.code || submission.source_code, submission.language); });
+      else { download.disabled = true; download.title = "Source code is not included by the submissions API."; }
       sourceCell.appendChild(download);
       row.append(timeCell, languageCell, statusCell, sourceCell);
       list.appendChild(row);
     });
   }
 
-  document.getElementById("pd-submit-form").addEventListener("submit", function (event) {
+  async function loadSubmissions() {
+    if (fetchingSubmissions) return;
+    fetchingSubmissions = true;
+    clearTimeout(pollingTimer);
+    historyStatus.textContent = "Loading submissions…";
+    try {
+      const response = await fetch(apiBase + "/api/submissions?problem_slug=" + encodeURIComponent(slug), { credentials: "include", headers: { Accept: "application/json" } });
+      const result = await response.json().catch(function () { return {}; });
+      if (response.status === 401) { historyStatus.textContent = "Please log in to view your submissions."; return; }
+      if (!response.ok || result.success === false) throw new Error(result.message || "HTTP " + response.status);
+      const data = result.data || result;
+      submissions = (Array.isArray(data) ? data : (data.items || [])).filter(function (item) { return !item.problem_slug && !item.problemSlug || (item.problem_slug || item.problemSlug) === slug; });
+      renderSubmissions();
+      historyStatus.textContent = "Submissions synced from your account.";
+      if (submissions.some(function (item) { return ["queued", "pending", "running"].includes(String(item.status).toLowerCase()); })) pollingTimer = setTimeout(loadSubmissions, 2500);
+    } catch (error) {
+      historyStatus.textContent = "Could not load submissions: " + (error.message || "network error");
+    } finally { fetchingSubmissions = false; }
+  }
+
+  document.getElementById("pd-submit-form").addEventListener("submit", async function (event) {
     event.preventDefault();
     if (!AstraAuth.requireLogin(location.pathname + location.search + "#submit")) return;
     if (loadingFile) {
@@ -197,17 +218,26 @@
       return;
     }
 
-    const submissions = readSubmissions();
-    submissions.unshift({ language: language.value, code: source.value, createdAt: Date.now() });
+    const submitButton = document.getElementById("pd-submit-button");
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting & Judging…";
+    submitStatus.textContent = "Submitting your solution to the judge…";
     try {
-      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(submissions.slice(0, 20)));
+      const response = await fetch(apiBase + "/api/submissions", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ problem_slug: slug, slug: slug, compiler: language.value, code: source.value }) });
+      const result = await response.json().catch(function () { return {}; });
+      if (response.status === 401) { submitStatus.textContent = "Please log in before submitting."; return; }
+      if (!response.ok || result.success === false) throw new Error(result.message || (response.status === 400 ? "The submission was rejected. Check the language and source code." : "HTTP " + response.status));
+      saveDraft();
+      submitStatus.textContent = "Submission judged successfully.";
+      history.replaceState(null, "", location.pathname + location.search + "#submissions");
+      showSection(true);
+      await loadSubmissions();
     } catch (error) {
-      submitStatus.textContent = "Your submission could not be saved. Browser storage may be unavailable or full. Download your source code to keep a copy.";
-      return;
+      submitStatus.textContent = "Submission failed: " + (error.message || "network error. Check your connection and try again.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit solution";
     }
-    saveDraft();
-    historyStatus.textContent = "Submission saved on this device. It has not been sent for judging.";
-    location.hash = "submissions";
   });
 
   fileInput.addEventListener("change", async function () {
@@ -311,9 +341,6 @@
   showSection(false);
 
   const apiStatus = document.getElementById("pd-api-status");
-  const apiBase = window.CONFIG.API_BASE_URL;
-  const requestTimeout = window.CONFIG.REQUEST_TIMEOUT || 60000;
-
   function makeElement(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== undefined && text !== null) node.textContent = text;
@@ -408,7 +435,9 @@
     languageSelect.replaceChildren();
     languages.forEach(function (item) {
       const option = document.createElement("option");
-      option.value = item.code || item.slug || (item.name || "").toLowerCase();
+      const name = String(item.name || "").toLowerCase();
+      const compilerByName = name.includes("c++") ? "g++-15-cpp20" : name.includes("python") ? "python-3.14" : name.includes("java") ? "openjdk-25" : name.includes("rust") ? "rust-1.93" : null;
+      option.value = compilerByName || item.slug || item.code || name;
       option.textContent = item.compiler_version ? item.name + " (" + item.compiler_version + ")" : item.name;
       languageSelect.appendChild(option);
     });
@@ -438,6 +467,7 @@
     setApiStatus("Loading problem data...");
     try {
       const response = await fetch(apiBase + "/api/problems/" + encodeURIComponent(slug), {
+        credentials: "include",
         headers: { Accept: "application/json" },
         signal: controller.signal
       });
