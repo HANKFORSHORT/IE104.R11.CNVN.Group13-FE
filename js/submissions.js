@@ -11,6 +11,7 @@
   const problemFilter = document.querySelector('[data-filter="problem"]');
   const knownProblems = new Set();
   let selected = null;
+  const requestedId = new URLSearchParams(location.search).get("submission");
   let cursor = null;
   let total = 0;
 
@@ -75,6 +76,7 @@
     button.addEventListener("click", () => showSubmission(item, button));
     row.append(description, button);
     list.insertBefore(row, empty);
+    if (requestedId && item.id === requestedId) showSubmission(item, button);
   }
 
   async function init() {
@@ -101,14 +103,17 @@
         empty.hidden = total > 0;
         document.getElementById("submissionCount").textContent =
           total + " submission" + (total === 1 ? "" : "s") + (cursor ? " loaded" : "");
+        return true;
       } catch (error) {
         empty.hidden = false;
         empty.querySelector("p").textContent = error.message;
         document.getElementById("submissionCount").textContent = "Could not load submissions";
+        return false;
       } finally { more.disabled = false; }
     }
     more.addEventListener("click", load);
-    await load();
+    let loaded = await load();
+    while (loaded && requestedId && !selected && cursor) loaded = await load();
   }
   document.getElementById("copySubmission").addEventListener("click", async () => {
     if (!selected) return;

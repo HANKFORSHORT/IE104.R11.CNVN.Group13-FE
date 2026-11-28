@@ -14,6 +14,14 @@
   let problems = [];
   let attempted = 0;
   let saved = 0;
+  let accountSubmissions = [];
+  let submissionsLoading = true;
+  let submissionsError = "";
+  const verdicts = {
+    AC: "Accepted", WA: "Wrong answer", TLE: "Time limit exceeded",
+    MLE: "Memory limit exceeded", OLE: "Output limit exceeded",
+    CE: "Compilation error", RE: "Runtime error", IE: "Internal error"
+  };
 
   function readStore(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -107,6 +115,50 @@
     }).slice(0, 20).map(function (submission) { return { ...submission, problem }; });
   }
 
+  function submissionsFor(problem) {
+    const remote = accountSubmissions.filter(function (item) {
+      return item.problemSlug === problem.slug;
+    }).map(function (item) {
+      return {
+        ...item, problem, createdAt: Date.parse(item.submittedAt),
+        label: item.verdict ? verdicts[item.verdict] || item.verdict :
+          item.status === "completed" ? "Completed" : "Not judged",
+        remote: true
+      };
+    });
+    const local = readSubmissions(problem).map(function (item) {
+      return { ...item, label: "Saved locally · not judged", remote: false };
+    });
+    return remote.concat(local);
+  }
+
+  async function loadAccountSubmissions() {
+    submissionsLoading = true;
+    submissionsError = "";
+    refresh();
+    try {
+      const rows = [];
+      const seen = new Set();
+      let cursor = null;
+      do {
+        const path = "/api/v1/me/submissions?limit=100" +
+          (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
+        const page = await AstraAPI.request(path);
+        if (!page || !Array.isArray(page.items)) throw new Error("Invalid submission response.");
+        rows.push(...page.items);
+        cursor = page.nextCursor || null;
+        if (cursor && seen.has(cursor)) throw new Error("Submission pages repeated.");
+        if (cursor) seen.add(cursor);
+      } while (cursor);
+      accountSubmissions = rows;
+    } catch (error) {
+      submissionsError = error.message || "Could not load account submissions.";
+    } finally {
+      submissionsLoading = false;
+      refresh();
+    }
+  }
+
   function openEditor(slug) {
     if (!AstraAuth.requireLogin() || blocked()) return;
     const problem = problems.find(function (item) { return item.slug === slug; });
@@ -126,7 +178,11 @@
       name.appendChild(link);
       const difficulty = document.createElement("td");
       difficulty.appendChild(sets.difficultyBadge(problem));
-      const status = make("td", readSubmissions(problem).length ? "Saved locally" : "Not attempted");
+      const submissions = submissionsFor(problem);
+      const statusText = submissions.some(function (item) { return item.verdict === "AC"; }) ? "Accepted" :
+        submissions.some(function (item) { return item.remote; }) ? "Attempted" :
+        submissions.length ? "Saved locally" : "Not attempted";
+      const status = make("td", statusText);
       const actions = document.createElement("td");
       const submit = make("button", "Submit", "btn btn-secondary btn-sm");
       submit.type = "button";
@@ -144,7 +200,9 @@
   }
 
   function renderSubmissions() {
-    const rows = problems.flatMap(readSubmissions).sort(function (a, b) { return b.createdAt - a.createdAt; });
+    const rows = problems.flatMap(submissionsFor).sort(function (a, b) {
+      return b.createdAt - a.createdAt;
+    });
     attempted = new Set(rows.map(function (submission) { return submission.problem.slug; })).size;
     saved = rows.length;
     $("wsSubs").replaceChildren();
@@ -152,24 +210,29 @@
       const row = document.createElement("tr");
       const action = document.createElement("td");
       const link = make("a", "View", "problem-link");
-      link.href = sets.problemUrl(submission.problem, "submissions");
+      link.href = submission.remote ? "submissions.html?submission=" + encodeURIComponent(submission.id) :
+        sets.problemUrl(submission.problem, "submissions");
       action.appendChild(link);
       row.append(
         make("td", new Date(submission.createdAt).toLocaleString()),
         make("td", submission.problem.title), make("td", submission.language),
-        make("td", "Saved locally · not judged"), action
+        make("td", submission.label), action
       );
       $("wsSubs").appendChild(row);
     });
     if (!rows.length) {
       const row = document.createElement("tr");
-      const cell = make("td", "No submissions yet. Open a problem's editor to save your solution.");
+      const cell = make("td", submissionsLoading ? "Loading submissions…" :
+        submissionsError ? "Account submissions could not be loaded." :
+          "No submissions yet. Open a problem's editor to save your solution.");
       cell.colSpan = 5;
       row.appendChild(cell);
       $("wsSubs").appendChild(row);
     }
     $("wsAttempted").textContent = attempted;
     $("wsSaved").textContent = saved;
+    $("wsSubmissionStatus").textContent = submissionsError ?
+      "Could not load account submissions. " + submissionsError : "";
   }
 
   function renderParticipation() {
@@ -235,13 +298,17 @@
     AstraUI.closeDialog($("wsVirtualDialog"));
     refresh();
   });
-  window.addEventListener("pageshow", refresh);
+  window.addEventListener("pageshow", function (event) {
+    refresh();
+    if (event.persisted) loadAccountSubmissions();
+  });
   window.addEventListener("storage", function (event) {
     if (event.key === REGISTERED_KEY || event.key === null || event.key.startsWith("astra.problem.")) refresh();
   });
 
   let previousPhase = phase();
   refresh();
+  loadAccountSubmissions();
   setInterval(function () {
     renderClock();
     if (phase() !== previousPhase) {
