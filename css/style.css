@@ -9,17 +9,21 @@
 
   --teal: #46D18A;
   --teal-dark: #2FAE6E;
+  --teal-ink: #176C47;
 
   --peach: #EAE1C8;
   --peach-2: #F2EAD6;
 
   --sandy: #D3AD5C;
+  --sandy-ink: #75540F;
 
   --orange: #B8544E;
   --orange-dark: #96403B;
+  --orange-ink: #8B362F;
 
   --indigo: #6C6CE0;
   --indigo-dark: #5551C4;
+  --indigo-strong: #4842AC;
 
   --ink: #14131F;
   --paper: #F7F7FB;
@@ -233,13 +237,13 @@ p {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #ffffff;
-  border-color: var(--accent);
+  border-color: var(--accent-dark);
 }
 .btn-primary:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background: var(--indigo-strong);
+  border-color: var(--indigo-strong);
 }
 
 .btn-secondary {
@@ -963,11 +967,15 @@ div {
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  color: var(--accent-2);
+  color: var(--teal-ink);
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
   margin-bottom: 0.6em;
+}
+
+[data-theme="dark"] .eyebrow {
+  color: var(--teal);
 }
 
 .eyebrow::before { 
@@ -1159,6 +1167,10 @@ body:has(.site-dialog[open]) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.auth-link {
+  color: var(--accent-dark);
 }
 
 [data-theme="dark"] .info-card a,

@@ -131,3 +131,24 @@ body.light .modal {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+.sample-feature-note {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-dark);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--bg-alt);
+  line-height: 1.55;
+}
+
+.sample-feature-note strong {
+  color: var(--brand);
+}
+
+.sample-table-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

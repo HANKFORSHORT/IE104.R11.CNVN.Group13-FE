@@ -28,11 +28,12 @@
 
 .home-hero-content { max-width: 42rem; }
 .home-kicker, .home-eyebrow {
-  color: var(--teal-dark);
+  color: var(--teal-ink);
   font: 500 0.85rem/1.3 var(--font-mono);
 }
 
 .home-kicker {
+  color: var(--teal);
   display: inline-flex;
   align-items: center;
   gap: 0.65em;
@@ -63,8 +64,15 @@
   font-size: 1.08rem;
 }
 .home-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
-.home-hero .btn-primary { background: var(--indigo); border-color: var(--indigo); }
-.home-hero .btn-primary:hover { background: var(--indigo-dark); border-color: var(--indigo-dark); }
+.home-hero .btn-primary {
+  background: var(--indigo-dark);
+  border-color: var(--indigo-dark);
+}
+
+.home-hero .btn-primary:hover {
+  background: var(--indigo-strong);
+  border-color: var(--indigo-strong);
+}
 .home-meta { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; }
 .home-meta strong, .contest-meta strong {
   display: block;
@@ -95,7 +103,8 @@
 .home-section-head { max-width: 61ch; margin-bottom: 2.6rem; }
 .home-section-head-row { display: flex; align-items: end; justify-content: space-between; gap: 2rem; max-width: none; }
 .home-eyebrow { margin-bottom: 0.65rem; }
-.home-section-dark .home-eyebrow { color: var(--teal); }
+.home-section-dark .home-eyebrow,
+[data-theme="dark"] .home-eyebrow { color: var(--teal); }
 .home-eyebrow::before { content: "◆"; margin-right: 0.6em; color: var(--indigo); font-size: 0.7em; }
 .home-section h2 { margin-bottom: 0.65rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; }
 .home-section-dark h2 { color: var(--peach); }
@@ -121,7 +130,7 @@
 .code-window-bar span:nth-child(2) { background: var(--sandy); }
 .code-window-bar span:nth-child(3) { background: #86A66B; }
 .code-window-body { min-height: 17rem; margin: 0; padding: 2rem 1.8rem; overflow: auto; color: #e8e6f2; font: 0.86rem/1.8 "IBM Plex Mono", Consolas, monospace; }
-.code-comment { color: #6f6a8c; }
+.code-comment { color: #A9A2C9; }
 .code-keyword { color: var(--sandy); }
 .code-header, .code-string { color: var(--teal); }
 
@@ -139,9 +148,32 @@
 .home-problem-table a:hover { color: var(--teal-dark); }
 .home-tag { display: inline-block; margin: 0 0.3rem 0.2rem 0; padding: 0.22em 0.55em; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); font: 0.7rem var(--font-mono); }
 .home-difficulty { padding: 0.22em 0.55em; border: 1px solid var(--border); border-radius: 999px; font: 700 0.82rem var(--font-mono); }
-.difficulty-easy { color: var(--teal-dark); background: rgba(70, 209, 138, 0.1);   }
-.difficulty-medium { color: var(--sandy); background: rgba(211, 173, 92, 0.15); }
-.difficulty-hard { color: var(--orange); background: rgba(184, 84, 78, 0.12); }
+.difficulty-easy {
+  color: var(--teal-ink);
+  background: rgba(70, 209, 138, 0.1);
+}
+
+.difficulty-medium {
+  color: var(--sandy-ink);
+  background: rgba(211, 173, 92, 0.15);
+}
+
+.difficulty-hard {
+  color: var(--orange-ink);
+  background: rgba(184, 84, 78, 0.12);
+}
+
+[data-theme="dark"] .difficulty-easy {
+  color: #8BE0AD;
+}
+
+[data-theme="dark"] .difficulty-medium {
+  color: var(--sandy);
+}
+
+[data-theme="dark"] .difficulty-hard {
+  color: #E59A94;
+}
 
 .home-stats { padding-block: 4rem; color: var(--peach); background: var(--oxford-2); }
 .home-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
@@ -157,19 +189,6 @@
 .home-steps h3 { margin-bottom: 0.4rem; font-size: 1.3rem; }
 .home-steps p { margin: 0; font-size: 1rem; }
 
-.home-testimonials { padding-block: clamp(3.5rem, 7vw, 5.5rem); background: var(--bg-alt); }
-.home-testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; }
-.home-testimonials blockquote { margin: 0; padding: 2.1rem 2.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg); box-shadow: 0 2px 6px rgba(46, 35, 90, 0.06); }
-.home-testimonials blockquote p { max-width: none; margin: 0 0 1.4rem; color: var(--text); font: italic 500 1.1rem/1.65 var(--font-display); }
-.home-testimonials blockquote em { font-style: italic; }
-.home-testimonials footer { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; }
-.home-testimonials footer strong { color: var(--text); font: 600 1rem var(--font-body); }
-.home-rating { padding: 0.45em 0.85em; border-radius: 999px; font: 700 0.8rem/1 var(--font-body); }
-.rating-red { color: var(--orange-dark); background: rgba(184, 84, 78, 0.14); }
-.rating-gold { color: #7A5C1C; background: rgba(211, 173, 92, 0.22); }
-[data-theme="dark"] .rating-red { color: #E59A94; }
-[data-theme="dark"] .rating-gold { color: var(--sandy); }
-
 .home-final-cta { padding-block: clamp(4.5rem, 9vw, 7rem); text-align: center; background: var(--bg-alt); }
 .home-final-cta h2 { max-width: 18ch; margin-inline: auto; font-size: clamp(2rem, 4vw, 3rem); }
 .home-final-cta p { margin-inline: auto; }
@@ -184,8 +203,7 @@
 
 @media (max-width: 700px) {
   .home-section-head-row { align-items: start; flex-direction: column; gap: 0.8rem; }
-  .home-stats-grid, .home-testimonial-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.2rem; }
-  .home-testimonial-grid blockquote:last-child { grid-column: 1 / -1; }
+  .home-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.2rem; }
 }
 
 @media (max-width: 560px) {
@@ -193,8 +211,7 @@
   .home-hero h1 { font-size: 2.7rem; }
   .home-meta { gap: 1.25rem; }
   .home-meta div { min-width: 8rem; }
-  .home-feature-grid, .home-steps, .home-stats-grid, .home-testimonial-grid { grid-template-columns: 1fr; }
-  .home-testimonial-grid blockquote:last-child { grid-column: auto; }
+  .home-feature-grid, .home-steps, .home-stats-grid { grid-template-columns: 1fr; }
   .home-orbit { max-width: 18rem; }
   .home-stats { padding-block: 3rem; }
 }

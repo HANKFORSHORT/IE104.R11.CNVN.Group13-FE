@@ -12,6 +12,7 @@
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <div data-include="header"></div>
@@ -20,19 +21,19 @@
     <section class="home-hero">
       <div class="container home-hero-grid">
         <div class="home-hero-content">
-          <p class="home-kicker"><span aria-hidden="true">◆</span> Season 4 rating reset — now live</p>
+          <p class="home-kicker"><span aria-hidden="true">◆</span> Practice with a live problem judge</p>
           <h1>May the system<br />test be <em>with</em> you.</h1>
           <p class="home-tagline">For the benefit of all.</p>
-          <p class="home-lede">Astra is a free training ground for algorithmic thinking: a deep problemset, timed rated contests, and a rating that actually reflects how you solve — not just what you memorised.</p>
+          <p class="home-lede">Astra is a free training ground for algorithmic thinking. Browse live problems, submit solutions to the judge, and explore sample contest and gym experiences.</p>
           <div class="home-actions">
             <a href="problems.html" class="btn btn-primary" data-auth-only="in">Continue solving <span aria-hidden="true">→</span></a>
             <a href="register.html" class="btn btn-primary" data-auth-only="out">Start solving — it's free <span aria-hidden="true">→</span></a>
-            <a href="contests.html" class="btn btn-ghost">See upcoming contests</a>
+            <a href="contests.html" class="btn btn-ghost">Explore sample contests</a>
           </div>
-          <div class="home-meta" aria-label="Astra community statistics">
-            <div><strong>14,200+</strong><span>Problems solved today</span></div>
-            <div><strong>382</strong><span>Rated contests run</span></div>
-            <div><strong>61k</strong><span>Registered coders</span></div>
+          <div class="home-meta" aria-label="Live problem catalog statistics">
+            <div><strong id="home-problem-count">—</strong><span>Public problems</span></div>
+            <div><strong id="home-topic-count">—</strong><span>Topics covered</span></div>
+            <div><strong id="home-level-count">—</strong><span>Difficulty levels</span></div>
           </div>
         </div>
         <div class="home-orbit" aria-hidden="true">
@@ -46,37 +47,37 @@
       <div class="container">
         <div class="home-section-head home-section-head-center">
           <p class="home-eyebrow">Why Astra</p>
-          <h2>Everything a training ground needs, nothing it doesn’t</h2>
-          <p>No clutter, no paywalled editorials, no dark patterns. Just a clean judge, honest ratings, and problems worth your time.</p>
+          <h2>A focused place to practice and learn</h2>
+          <p>Browse the problem catalog, use the live judge, and explore the sample contest and gym layouts.</p>
         </div>
         <div class="home-feature-grid">
           <article class="home-feature">
             <div class="feature-icon" aria-hidden="true">
               <img src="images/code.svg" alt="" />
             </div>
-            <h3>2,600+ problems</h3>
-            <p>Sorted by difficulty and topic, from your first loop to segment trees with lazy propagation.</p>
+            <h3>Live problem catalog</h3>
+            <p>Browse the current public problems by difficulty and topic, then open a statement and start solving.</p>
           </article>
           <article class="home-feature">
             <div class="feature-icon" aria-hidden="true">
               <img src="images/trophy.svg" alt="" />
             </div>
-            <h3>Weekly rated rounds</h3>
-            <p>Div. 1 and Div. 2 rounds every week, ICPC and OI formats, real-time standings and hacks.</p>
+            <h3>Sample contest rounds</h3>
+            <p>Explore curated round layouts and a sample standings page. Registration and timers are local demonstrations.</p>
           </article>
           <article class="home-feature">
             <div class="feature-icon" aria-hidden="true">
               <img src="images/chart.svg" alt="" />
             </div>
-            <h3>A rating worth earning</h3>
-            <p>Astra’s rating system rewards consistent solving over lucky guesses — and it’s public.</p>
+            <h3>Public rankings</h3>
+            <p>Explore the public ranking and profile views alongside your practice history.</p>
           </article>
           <article class="home-feature">
             <div class="feature-icon" aria-hidden="true">
               <img src="images/dumbbell.svg" alt="" />
             </div>
-            <h3>Gym &amp; mashups</h3>
-            <p>Build your own practice sets from past rounds, or drop into an unrated virtual contest any time.</p>
+            <h3>Gym practice sets</h3>
+            <p>Open curated sample sets and practice their linked problems at your own pace.</p>
           </article>
         </div>
       </div>
@@ -85,13 +86,13 @@
     <section class="home-section home-section-dark">
       <div class="container home-contest-grid">
         <div>
-          <p class="home-eyebrow">Featured contest</p>
+          <p class="home-eyebrow">Sample contest round</p>
           <h2>Astra Round 118<br />(Div. 1 + Div. 2)</h2>
-          <p>Six problems, two hours, one shared standings page. Div. 2 problems double as the tail of Div. 1, so everyone lands on a fair curve regardless of rating.</p>
+          <p>Explore the round layout and practice its linked problems. Registration, timing, and standings on these pages are sample interactions.</p>
           <div class="contest-meta">
             <div><strong>Oct 17</strong><span>Held 21:35 ICT</span></div>
             <div><strong>02:00</strong><span>Duration</span></div>
-            <div><strong>Rated</strong><span>Up to 3000</span></div>
+            <div><strong>Sample</strong><span>Local participation</span></div>
           </div>
           <div class="home-actions">
             <a href="contest.html?contest=round-118" class="btn btn-primary">Practice this round</a>
@@ -118,22 +119,18 @@ using namespace std;
       <div class="container">
         <div class="home-section-head home-section-head-row">
           <div>
-            <p class="home-eyebrow">Fresh off the queue</p>
-            <h2>Recently added problems</h2>
+            <p class="home-eyebrow">From the live catalog</p>
+            <h2>Explore problems</h2>
           </div>
           <a class="home-text-link" href="problems.html">Browse full problemset <span aria-hidden="true">→</span></a>
         </div>
         <div class="home-table-wrap">
           <table class="home-problem-table">
             <thead>
-              <tr><th>#</th><th>Problem</th><th>Topics</th><th>Difficulty</th><th>Solved</th></tr>
+              <tr><th>#</th><th>Problem</th><th>Topics</th><th>Difficulty</th><th>Solve rate</th></tr>
             </thead>
-            <tbody>
-              <tr><td>2264F</td><td><a href="problems.html">Deranged Calculator</a></td><td><span class="home-tag">math</span><span class="home-tag">implementation</span></td><td><span class="home-difficulty difficulty-hard">1900</span></td><td>1,112</td></tr>
-              <tr><td>2264D</td><td><a href="problems.html">Dr. Agos's Dark Mode</a></td><td><span class="home-tag">brute force</span><span class="home-tag">strings</span></td><td><span class="home-difficulty difficulty-easy">1400</span></td><td>4,027</td></tr>
-              <tr><td>2263B</td><td><a href="problems.html">Min Matrices</a></td><td><span class="home-tag">constructive</span></td><td><span class="home-difficulty difficulty-medium">1700</span></td><td>10,410</td></tr>
-              <tr><td>2262E</td><td><a href="problems.html">Paired Bracket Sequences</a></td><td><span class="home-tag">combinatorics</span><span class="home-tag">math</span></td><td><span class="home-difficulty difficulty-hard">2200</span></td><td>72</td></tr>
-              <tr><td>2260G</td><td><a href="problems.html">Sortable Permutations</a></td><td><span class="home-tag">number theory</span></td><td><span class="home-difficulty difficulty-hard">2400</span></td><td>172</td></tr>
+            <tbody id="home-problems">
+              <tr><td colspan="5" role="status">Loading problems…</td></tr>
             </tbody>
           </table>
         </div>
@@ -142,10 +139,10 @@ using namespace std;
 
     <section class="home-stats">
       <div class="container home-stats-grid">
-        <div><strong>2,634</strong><span>Problems in the archive</span></div>
-        <div><strong>61,400+</strong><span>Registered accounts</span></div>
-        <div><strong>382</strong><span>Rated rounds hosted</span></div>
-        <div><strong>3,810</strong><span>Highest live rating</span></div>
+        <div><strong id="home-catalog-count">—</strong><span>Problems in catalog</span></div>
+        <div><strong id="home-easy-count">—</strong><span>Easy problems</span></div>
+        <div><strong id="home-medium-count">—</strong><span>Medium problems</span></div>
+        <div><strong id="home-hard-count">—</strong><span>Hard problems</span></div>
       </div>
     </section>
 
@@ -153,31 +150,23 @@ using namespace std;
       <div class="container home-how-grid">
         <div class="home-section-head home-how-head">
           <p class="home-eyebrow">How it works</p>
-          <h2>From account to first accepted verdict in four steps</h2>
-          <p>No setup fees, no credit card. Just a judge, a queue, and your next submission.</p>
+          <h2>From first visit to accepted solution</h2>
+          <p>Create an account, choose a problem, submit a solution, and review your result.</p>
           <a href="guide.html" class="btn btn-secondary">Read the full guide</a>
         </div>
         <div class="home-steps">
-          <article><span>1</span><div><h3>Create your account</h3><p>Pick a handle — it’s how the whole community will know you on standings pages.</p></div></article>
-          <article><span>2</span><div><h3>Warm up in the Gym</h3><p>Unrated practice sets and past-round mashups let you calibrate before you compete.</p></div></article>
-          <article><span>3</span><div><h3>Register for a round</h3><p>Div. 1, Div. 2, or combined — rounds run weekly, and registration takes ten seconds.</p></div></article>
-          <article><span>4</span><div><h3>Submit &amp; climb</h3><p>Get instant verdicts, read editorials afterward, and watch your rating move.</p></div></article>
+          <article><span>1</span><div><h3>Create your account</h3><p>Pick a handle for your submissions and public profile.</p></div></article>
+          <article><span>2</span><div><h3>Browse the catalog</h3><p>Search public problems by topic and difficulty, then read the statement and samples.</p></div></article>
+          <article><span>3</span><div><h3>Write your solution</h3><p>Choose a supported language and submit your code to the live judge.</p></div></article>
+          <article><span>4</span><div><h3>Review your result</h3><p>Read the verdict, runtime, and submission history; revisit the editorial when available.</p></div></article>
         </div>
-      </div>
-    </section>
-
-    <section class="home-testimonials">
-      <div class="container home-testimonial-grid">
-        <blockquote><p>“Astra’s editorials are the first ones I’ve read all the way through. They explain the <em>why</em>, not just the code.”</p><footer><strong>@heuristica</strong><span class="home-rating rating-red">3322</span></footer></blockquote>
-        <blockquote><p>“I moved from Div. 2 to Div. 1 in four months of weekly rounds. The Gym practice sets made the difference.”</p><footer><strong>@maroonrk</strong><span class="home-rating rating-gold">1780</span></footer></blockquote>
-        <blockquote><p>“It’s rare to find a judge this fast and this uncluttered. Submissions come back in under a second.”</p><footer><strong>@turmax</strong><span class="home-rating rating-red">2950</span></footer></blockquote>
       </div>
     </section>
 
     <section class="home-final-cta">
       <div class="container">
         <h2>Your first accepted verdict is a few clicks away.</h2>
-        <p>Join for free and get a starting problem set matched to your first placement round.</p>
+        <p>Create an account and start with a problem from the live catalog.</p>
         <div class="home-actions">
           <a href="register.html" class="btn btn-primary" data-auth-only="out">Create free account</a>
           <a href="problems.html" class="btn btn-primary" data-auth-only="in">Explore problems</a>
