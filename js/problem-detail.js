@@ -176,7 +176,8 @@
       badge.className = "badge pd-verdict pd-verdict-" + (verdict || status);
       const verdictNames = { AC: "Accepted", WA: "Wrong Answer", TLE: "Time Limit Exceeded", MLE: "Memory Limit Exceeded", RE: "Runtime Error", CE: "Compilation Error", IE: "Judge Error" };
       const stateLabel = status === "queued" || status === "pending" ? "Pending" : status === "running" ? "Running" : status === "failed" && !verdict ? "Failed" : (verdictNames[verdict] || verdict || status);
-      badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/100" : "");
+      const maxScore = submission.maxScore ?? submission.max_score ?? 100;
+      badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/" + maxScore : "");
       statusCell.appendChild(badge);
       const runtimeCell = document.createElement("td");
       runtimeCell.textContent = formatRuntime(submission.runtimeMs);

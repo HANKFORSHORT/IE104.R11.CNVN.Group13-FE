@@ -37,13 +37,17 @@
     if (value == null || !Number.isFinite(kb) || kb < 0) return "—";
     return kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb.toLocaleString() + " KB";
   }
+  function scoreLabel(item) {
+    if (item.score == null) return "—";
+    return item.score + "/" + (item.maxScore ?? item.max_score ?? 100);
+  }
 
   function showSubmission(item, trigger) {
     selected = item;
     document.getElementById("submissionTitle").textContent = item.problemTitle;
     document.getElementById("submissionOrigin").textContent = "Astra submission";
     document.getElementById("submissionOverall").replaceChildren(
-      cell("Score", item.score == null ? "—" : item.score),
+      cell("Score", scoreLabel(item)),
       cell("Status", item.status),
       cell("Verdict", item.verdict ? verdicts[item.verdict] || item.verdict : "Not judged")
     );
@@ -82,7 +86,7 @@
     button.type = "button";
     button.className = "submission-score";
     button.dataset.verdict = verdict;
-    button.textContent = item.score == null ? "—" : item.score;
+    button.textContent = scoreLabel(item);
     button.setAttribute("aria-label", "View evaluation for " + item.problemTitle);
     button.setAttribute("aria-haspopup", "dialog");
     button.addEventListener("click", () => showSubmission(item, button));
