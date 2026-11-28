@@ -168,6 +168,10 @@
     e.preventDefault();
     applyFilters();
   });
+  searchInput.addEventListener("input", applyFilters);
+  topicSelect.addEventListener("change", applyFilters);
+  minRatingInput.addEventListener("input", applyFilters);
+  maxRatingInput.addEventListener("input", applyFilters);
 
   prevBtn.addEventListener("click", function () {
     if (currentPage > 1) {
@@ -211,8 +215,7 @@
       });
 
       populateTopicDropdown(allProblems);
-      filteredProblems = allProblems.slice();
-      renderTable();
+      applyFilters();
       statusEl.textContent = "";
     } catch (error) {
       statusEl.style.color = "var(--danger, crimson)";

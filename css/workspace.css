@@ -74,15 +74,16 @@
 }
 
 .ws-state[data-state="upcoming"] {
-  color: var(--ws-warn);
+  color: #fbbf6a;
 }
 
-.ws-state[data-state="running"] {
-  color: var(--ws-ok);
+.ws-state[data-state="running"],
+.ws-state[data-state="practice"] {
+  color: #6ee7a0;
 }
 
 .ws-state[data-state="ended"] {
-  color: var(--ws-mute);
+  color: #a8a3c0;
 }
 
 .ws-status {
@@ -120,10 +121,13 @@
 
 .ws-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: .8rem;
 }
 
 .ws-form label {
+  min-width: 0;
   font-size: .85rem;
   font-weight: 600;
   display: grid;
@@ -131,12 +135,19 @@
 }
 
 .ws-form select, .ws-form textarea {
+  width: 100%;
+  min-width: 0;
   font: inherit;
   padding: .55rem .7rem;
   border: 1px solid var(--ws-field-border);
   border-radius: 6px;
   background-color: var(--ws-field-bg);
   color: var(--ws-field-text);
+}
+
+.ws-form .btn {
+  width: 100%;
+  min-width: 0;
 }
 
 .ws-form select option {

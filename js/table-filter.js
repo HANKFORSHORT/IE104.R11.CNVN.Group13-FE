@@ -8,9 +8,7 @@
 
     const search = bar.querySelector("[data-filter-search]");
     const selects = bar.querySelectorAll("[data-filter]");
-    const applyBtn = bar.querySelector("[data-filter-apply]");
     const empty = target.querySelector("[data-filter-empty]");
-    const live = bar.hasAttribute("data-filter-live");
 
     const getItems = () =>
       Array.from(target.children).filter((el) => !el.hasAttribute("data-filter-empty"));
@@ -46,20 +44,10 @@
       if (empty) empty.hidden = visible > 0;
     }
 
-    // Chỉ lọc khi bấm nút Filter hoặc nhấn Enter trong ô tìm kiếm
-    if (applyBtn) applyBtn.addEventListener("click", (e) => { e.preventDefault(); apply(); });
-    bar.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
-    if (search) {
-      search.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); apply(); }
-      });
-    }
-
-    // Tùy chọn: lọc tức thì nếu thanh lọc có data-filter-live
-    if (live) {
-      if (search) search.addEventListener("input", apply);
-      selects.forEach((s) => s.addEventListener("change", apply));
-    }
+    bar.addEventListener("submit", (e) => e.preventDefault());
+    if (search) search.addEventListener("input", apply);
+    selects.forEach((select) => select.addEventListener("change", apply));
+    target.addEventListener("astra:filter-refresh", apply);
 
     apply(); // lần đầu hiển thị tất cả
   }

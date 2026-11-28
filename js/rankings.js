@@ -1,25 +1,24 @@
-/* [EDIT] rankings.js — sort, filter (Apply / Reset), chip bộ lọc, phân trang.
-   Bản này thêm: (1) Friends chỉ hiện khi đã đăng nhập, (2) scope Country đổi bảng sang
-   xếp hạng theo quốc gia (tổng rating, tổng solved, số competitor).
-   Dữ liệu bên dưới là dữ liệu mẫu — thay bằng dữ liệu thật từ server khi có. */
+/* Rankings come from the public API; filters, sorting, and paging run in the browser. */
 (function () {
   'use strict';
 
   const PAGE_SIZE = 5;
-  const DEFAULTS = { scope: 'global', q: '', period: 's04', region: 'all' };
-  const PERIOD_LABELS = { s04: 'Season 04', s03: 'Season 03', all: 'All time' };
+  const DEFAULTS = { scope: 'global', q: '', period: 'all', region: 'all' };
+  const PERIOD_LABELS = { all: 'Current rating' };
   const REGION_LABELS = { all: 'All regions', vietnam: 'Vietnam', apac: 'Asia Pacific', europe: 'Europe' };
-  const SCOPE_LABELS = { global: 'Global', friends: 'Friends', country: 'Country' };
+  const SCOPE_LABELS = { global: 'Global', country: 'Country' };
   const FIRST_DIR = { rank: 'asc', name: 'asc', rating: 'desc', solved: 'desc', change: 'desc' };
   const COUNTRY_CODES = {
     'Vietnam': 'VN', 'Japan': 'JP', 'South Korea': 'KR', 'Singapore': 'SG',
-    'Poland': 'PL', 'India': 'IN', 'Thailand': 'TH', 'Germany': 'DE'
+    'Poland': 'PL', 'India': 'IN', 'Thailand': 'TH', 'Germany': 'DE',
+    'United Kingdom': 'GB', 'France': 'FR', 'Brazil': 'BR'
   };
 
-  const isLoggedIn = () => AstraAuth.isLoggedIn();
-
-  /* ---------- Dữ liệu mẫu ---------- */
-  const COMPETITORS = AstraData.competitors;
+  const COUNTRY_NAMES = { VN: 'Vietnam', JP: 'Japan', KR: 'South Korea', SG: 'Singapore',
+    PL: 'Poland', IN: 'India', TH: 'Thailand', DE: 'Germany', GB: 'United Kingdom',
+    FR: 'France', BR: 'Brazil' };
+  let COMPETITORS = [];
+  let loadError = null;
 
   /* ---------- DOM ---------- */
   const $ = (id) => document.getElementById(id);
@@ -28,7 +27,7 @@
   if (!form || !body) return;
   const podium = $('ranking-podium');
   const chipsEl = $('filter-chips');
-  const statusEl = $('filter-status');
+  const summaryEl = $('filter-summary');
   const countEl = $('ranking-count');
   const pageStatus = $('page-status');
   const prevBtn = $('page-prev');
@@ -40,7 +39,6 @@
   const searchInput = $('ranking-search');
   const headCells = document.querySelectorAll('#ranking-table thead th');
   const sortBtns = document.querySelectorAll('#ranking-table .sort-btn');
-  const authOnly = form.querySelectorAll('[data-requires-auth]');
 
   /* ---------- State ---------- */
   let applied = Object.assign({}, DEFAULTS);
@@ -52,7 +50,8 @@
   const fmt = (n) => n.toLocaleString('en-US');
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const profileLink = (handle) => 'public-profile.html?user=' + encodeURIComponent(handle);
+  const local = new URLSearchParams(location.search).get('local') === '1' ? '&local=1' : '';
+  const profileLink = (handle) => 'public-profile.html?u=' + encodeURIComponent(handle) + local;
   const isCountryMode = () => applied.scope === 'country';
 
   function readForm() {
@@ -70,26 +69,12 @@
     form.elements.region.value = v.region;
     syncSearchHint();
   }
-  const same = (a, b) => Object.keys(DEFAULTS).every((k) => a[k] === b[k]);
-
-  /* ---------- Đăng nhập: ẩn / hiện Friends ---------- */
-  function refreshAuth() {
-    const logged = isLoggedIn();
-    authOnly.forEach((el) => { el.hidden = !logged; });
-    if (logged) return;
-    if (form.elements.scope.value === 'friends') form.elements.scope.value = 'global';
-    if (applied.scope === 'friends') {
-      applied.scope = 'global';
-      page = 1;
-      render();
-    }
-  }
 
   // Nhãn + gợi ý ô tìm kiếm đổi theo scope đang chọn
   function syncSearchHint() {
     const country = form.elements.scope.value === 'country';
     searchLabel.textContent = country ? 'Country' : 'Competitor';
-    searchInput.placeholder = country ? 'Country name' : 'Handle, name or city';
+    searchInput.placeholder = country ? 'Country name' : 'Handle, name or country';
   }
 
   /* ---------- Data pipeline ---------- */
@@ -127,7 +112,6 @@
       rows = Array.from(map.values()).filter((e) => !q || e.title.toLowerCase().includes(q));
     } else {
       rows = COMPETITORS.filter((c) => {
-        if (f.scope === 'friends' && !c.friend) return false;
         if (!regionOk(c, f.region)) return false;
         if (q && !(c.handle + ' ' + (c.name || '') + ' ' + c.place).toLowerCase().includes(q)) return false;
         return true;
@@ -197,7 +181,8 @@
   function renderBody(slice) {
     if (!slice.length) {
       body.innerHTML = '<tr class="empty-row"><td colspan="5">' +
-        '<p>' + (isCountryMode() ? 'No countries match these filters.' : 'No competitors match these filters.') + '</p>' +
+        '<p>' + (loadError ? 'Rankings are unavailable right now.' :
+          isCountryMode() ? 'No countries match these filters.' : 'No competitors match these filters.') + '</p>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-action="reset">Reset filters</button>' +
         '</td></tr>';
       return;
@@ -247,7 +232,7 @@
     if (f.period !== DEFAULTS.period) items.push(['period', 'Period: ' + PERIOD_LABELS[f.period]]);
     if (f.region !== DEFAULTS.region) items.push(['region', 'Region: ' + REGION_LABELS[f.region]]);
     if (f.q) items.push(['q', 'Search: “' + f.q + '”']);
-    chipsEl.hidden = items.length === 0;
+    summaryEl.hidden = items.length === 0;
     chipsEl.innerHTML = items.map(([key, label]) =>
       '<li><button type="button" class="chip" data-clear="' + key + '" aria-label="Remove filter: ' + esc(label) + '">' +
       '<span>' + esc(label) + '</span>' +
@@ -265,16 +250,9 @@
     nextBtn.disabled = page >= pages;
   }
 
-  function updateStatus() {
-    statusEl.textContent = same(readForm(), applied)
-      ? ''
-      : 'You have changes that are not applied yet. Select “Apply filters”.';
-    statusEl.classList.toggle('is-dirty', statusEl.textContent !== '');
-  }
-
   function render() {
     const rows = getRows();
-    meterMax = isCountryMode() ? Math.max(1, rows.length ? rows[0].rating : 1) : 3200;
+    meterMax = isCountryMode() ? Math.max(1, rows.length ? rows[0].rating : 1) : Math.max(3200, rows.length ? rows[0].rating : 0);
     const sorted = sortRows(rows);
     const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     page = Math.min(Math.max(page, 1), pages);
@@ -286,19 +264,23 @@
     renderHead();
     renderChips();
     renderFooter(sorted.length, start, slice.length, pages);
-    updateStatus();
-    seasonNote.textContent = PERIOD_LABELS[applied.period] + ' · Updated 2m ago';
+    seasonNote.textContent = 'Current ratings';
   }
 
   /* ---------- Events ---------- */
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  function applyFilters() {
     applied = readForm();
     page = 1;
     render();
+  }
+
+  form.addEventListener('submit', (event) => event.preventDefault());
+  searchInput.addEventListener('input', applyFilters);
+  form.addEventListener('change', (event) => {
+    if (event.target === searchInput) return;
+    syncSearchHint();
+    applyFilters();
   });
-  form.addEventListener('input', updateStatus);
-  form.addEventListener('change', () => { syncSearchHint(); updateStatus(); });
 
   function resetFilters() {
     writeForm(DEFAULTS);
@@ -315,7 +297,7 @@
     const btn = e.target.closest('[data-clear]');
     if (!btn) return;
     const key = btn.dataset.clear;
-    // Bỏ một bộ lọc: các ô đang sửa dở khác cũng được đồng bộ về giá trị đã apply
+    // Clear one active filter and update the controls and results together.
     const next = Object.assign({}, applied, { [key]: DEFAULTS[key] });
     writeForm(next);
     applied = next;
@@ -338,10 +320,30 @@
   prevBtn.addEventListener('click', () => { page -= 1; render(); });
   nextBtn.addEventListener('click', () => { page += 1; render(); });
 
-  // [EDIT] Đăng nhập / đăng xuất ở tab khác thì cập nhật Friends ngay
-  document.addEventListener('astra:auth-change', refreshAuth);
+  async function loadRankings() {
+    const loading = $('ranking-load-status');
+    loading.textContent = 'Loading rankings…';
+    try {
+      await AstraAuth.ready;
+      const result = await AstraAPI.request('/api/v1/rankings');
+      COMPETITORS = result.items.map((item) => {
+        const country = COUNTRY_NAMES[item.country] || item.country || 'Unknown country';
+        return {
+          handle: item.username, initials: item.username.slice(0, 2).toUpperCase(),
+          name: item.displayName, place: country, country,
+          region: item.region || '',
+          stats: { all: { rating: item.rating, solved: item.solvedCount, change: null } }
+        };
+      });
+      loadError = null;
+      loading.textContent = '';
+    } catch (error) {
+      loadError = error.message;
+      loading.textContent = 'Could not load rankings. ' + error.message;
+    }
+    render();
+  }
 
-  refreshAuth();
   syncSearchHint();
-  render();
+  loadRankings();
 })();

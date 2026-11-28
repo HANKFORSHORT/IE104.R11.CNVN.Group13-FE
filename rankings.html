@@ -8,10 +8,11 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/rankings.css" />
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/session.js"></script>
   <script src="js/main.js"></script>
   <!-- [EDIT] Thêm script xử lý sort / filter / phân trang cho trang Rankings -->
-  <script src="js/user-data.js"></script>
   <script src="js/rankings.js" defer></script>
 </head>
 <body>
@@ -38,37 +39,28 @@
             <p>See who is leading the field and track the ratings, progress, and momentum of the Astra community.</p>
           </div>
           <!-- [EDIT] Thêm id để JS cập nhật theo kỳ xếp hạng đang chọn -->
-          <div class="season-note" id="season-note">Season 04 · Updated 2m ago</div>
+          <div class="season-note" id="season-note">Current ratings</div>
         </header>
 
         <!-- [EDIT] Podium: nội dung do rankings.js render theo bộ lọc hiện tại (top 3 theo rating) -->
         <section class="podium" id="ranking-podium" aria-label="Top three competitors"></section>
 
-        <!-- [EDIT] Filter: chuyển thành <form> có nhãn hiển thị rõ + nút Apply filters / Reset -->
+        <!-- Ranking filters update results as soon as a value changes. -->
         <form class="rankings-filter" id="ranking-filter" aria-label="Filter rankings">
           <div class="filter-field filter-scope">
             <span class="filter-label" id="scope-label">Scope</span>
-            <!-- [EDIT] Friends chỉ hiện khi đã đăng nhập (rankings.js bỏ thuộc tính hidden qua isLoggedIn()); Country = bảng xếp hạng theo quốc gia -->
             <div class="scope-options" role="radiogroup" aria-labelledby="scope-label">
               <label class="scope-option"><input type="radio" name="scope" value="global" checked /><span>Global</span></label>
-              <label class="scope-option" data-requires-auth hidden><input type="radio" name="scope" value="friends" /><span>Friends</span></label>
               <label class="scope-option"><input type="radio" name="scope" value="country" /><span>Country</span></label>
             </div>
           </div>
 
           <div class="filter-field filter-search">
             <label class="filter-label" for="ranking-search" id="search-label">Competitor</label>
-            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or city" autocomplete="off" />
+            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or country" autocomplete="off" />
           </div>
 
-          <div class="filter-field">
-            <label class="filter-label" for="ranking-period">Ranking period</label>
-            <select id="ranking-period" name="period">
-              <option value="s04" selected>Season 04</option>
-              <option value="s03">Season 03</option>
-              <option value="all">All time</option>
-            </select>
-          </div>
+          <input type="hidden" name="period" value="all" />
 
           <div class="filter-field">
             <label class="filter-label" for="ranking-region">Region</label>
@@ -81,18 +73,17 @@
           </div>
 
           <div class="filter-actions">
-            <button type="submit" class="btn btn-primary btn-sm">Apply filters</button>
             <button type="button" class="btn btn-secondary btn-sm" id="filter-reset">Reset</button>
           </div>
         </form>
 
-        <!-- [EDIT] Bộ lọc đang áp dụng (chip bấm để bỏ) + trạng thái chưa apply -->
-        <div class="filter-summary">
-          <ul class="filter-chips" id="filter-chips" aria-label="Applied filters" hidden></ul>
-          <p class="filter-status" id="filter-status" aria-live="polite"></p>
+        <!-- Active filters can be cleared individually. -->
+        <div class="filter-summary" id="filter-summary" hidden>
+          <ul class="filter-chips" id="filter-chips" aria-label="Active filters"></ul>
         </div>
 
         <!-- [EDIT] Bảng xếp hạng: tiêu đề cột bấm được để sort tăng/giảm, thân bảng do JS render. Scope Country đổi nhãn cột sang Country / Total rating / Total solved / Competitors -->
+        <p id="ranking-load-status" role="status" aria-live="polite"></p>
         <div class="ranking-table-wrap">
           <table class="ranking-table" id="ranking-table">
             <caption class="sr-only" id="ranking-caption">Astra competitor rankings. Use the column headers to sort.</caption>

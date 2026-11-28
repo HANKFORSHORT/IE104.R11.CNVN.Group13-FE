@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/problems.css" />
   <link rel="stylesheet" href="css/account.css" />
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/session.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/user-data.js"></script>
   <script src="js/submissions.js" defer></script>
   <script src="js/table-filter.js" defer></script>
 </head>
@@ -28,7 +29,7 @@
     <section class="account-section">
       <div class="container">
         <div class="toolbar"><h2>Submission history</h2><span id="submissionCount" role="status"></span></div>
-        <p class="sample-note" data-sample-note hidden>Sample results for the demo account. New submissions saved on this device remain unjudged.</p>
+        <span data-sample-note hidden></span>
         <form class="filters-bar" data-filter-table="#submission-list">
           <input type="search" data-filter-search placeholder="Search problem or language…" aria-label="Search my submissions" />
           <select data-filter="problem" aria-label="Filter by problem"><option value="any">All problems</option></select>
@@ -36,7 +37,6 @@
             <option value="any">All verdicts</option>
             <option>Accepted</option><option>Wrong answer</option><option>Time limit exceeded</option><option>Runtime error</option><option>Not judged</option>
           </select>
-          <button type="submit" class="btn btn-primary btn-sm" data-filter-apply>Apply filters</button>
         </form>
         <ul class="submission-list" id="submission-list" aria-label="My submissions">
           <li class="shared-empty" data-filter-empty hidden><p>No submissions to show. Try another filter or submit a solution.</p><a href="problems.html" class="btn btn-secondary btn-sm">Browse problems</a></li>
