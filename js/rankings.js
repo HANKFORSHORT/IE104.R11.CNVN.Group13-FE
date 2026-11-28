@@ -27,7 +27,7 @@
   if (!form || !body) return;
   const podium = $('ranking-podium');
   const chipsEl = $('filter-chips');
-  const statusEl = $('filter-status');
+  const summaryEl = $('filter-summary');
   const countEl = $('ranking-count');
   const pageStatus = $('page-status');
   const prevBtn = $('page-prev');
@@ -69,7 +69,6 @@
     form.elements.region.value = v.region;
     syncSearchHint();
   }
-  const same = (a, b) => Object.keys(DEFAULTS).every((k) => a[k] === b[k]);
 
   // Nhãn + gợi ý ô tìm kiếm đổi theo scope đang chọn
   function syncSearchHint() {
@@ -233,7 +232,7 @@
     if (f.period !== DEFAULTS.period) items.push(['period', 'Period: ' + PERIOD_LABELS[f.period]]);
     if (f.region !== DEFAULTS.region) items.push(['region', 'Region: ' + REGION_LABELS[f.region]]);
     if (f.q) items.push(['q', 'Search: “' + f.q + '”']);
-    chipsEl.hidden = items.length === 0;
+    summaryEl.hidden = items.length === 0;
     chipsEl.innerHTML = items.map(([key, label]) =>
       '<li><button type="button" class="chip" data-clear="' + key + '" aria-label="Remove filter: ' + esc(label) + '">' +
       '<span>' + esc(label) + '</span>' +
@@ -251,13 +250,6 @@
     nextBtn.disabled = page >= pages;
   }
 
-  function updateStatus() {
-    statusEl.textContent = same(readForm(), applied)
-      ? ''
-      : 'You have changes that are not applied yet. Select “Apply filters”.';
-    statusEl.classList.toggle('is-dirty', statusEl.textContent !== '');
-  }
-
   function render() {
     const rows = getRows();
     meterMax = isCountryMode() ? Math.max(1, rows.length ? rows[0].rating : 1) : Math.max(3200, rows.length ? rows[0].rating : 0);
@@ -272,19 +264,23 @@
     renderHead();
     renderChips();
     renderFooter(sorted.length, start, slice.length, pages);
-    updateStatus();
     seasonNote.textContent = 'Current ratings';
   }
 
   /* ---------- Events ---------- */
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  function applyFilters() {
     applied = readForm();
     page = 1;
     render();
+  }
+
+  form.addEventListener('submit', (event) => event.preventDefault());
+  searchInput.addEventListener('input', applyFilters);
+  form.addEventListener('change', (event) => {
+    if (event.target === searchInput) return;
+    syncSearchHint();
+    applyFilters();
   });
-  form.addEventListener('input', updateStatus);
-  form.addEventListener('change', () => { syncSearchHint(); updateStatus(); });
 
   function resetFilters() {
     writeForm(DEFAULTS);
@@ -301,7 +297,7 @@
     const btn = e.target.closest('[data-clear]');
     if (!btn) return;
     const key = btn.dataset.clear;
-    // Bỏ một bộ lọc: các ô đang sửa dở khác cũng được đồng bộ về giá trị đã apply
+    // Clear one active filter and update the controls and results together.
     const next = Object.assign({}, applied, { [key]: DEFAULTS[key] });
     writeForm(next);
     applied = next;

@@ -45,7 +45,7 @@
         <!-- [EDIT] Podium: nội dung do rankings.js render theo bộ lọc hiện tại (top 3 theo rating) -->
         <section class="podium" id="ranking-podium" aria-label="Top three competitors"></section>
 
-        <!-- [EDIT] Filter: chuyển thành <form> có nhãn hiển thị rõ + nút Apply filters / Reset -->
+        <!-- Ranking filters update results as soon as a value changes. -->
         <form class="rankings-filter" id="ranking-filter" aria-label="Filter rankings">
           <div class="filter-field filter-scope">
             <span class="filter-label" id="scope-label">Scope</span>
@@ -73,15 +73,13 @@
           </div>
 
           <div class="filter-actions">
-            <button type="submit" class="btn btn-primary btn-sm">Apply filters</button>
             <button type="button" class="btn btn-secondary btn-sm" id="filter-reset">Reset</button>
           </div>
         </form>
 
-        <!-- [EDIT] Bộ lọc đang áp dụng (chip bấm để bỏ) + trạng thái chưa apply -->
-        <div class="filter-summary">
-          <ul class="filter-chips" id="filter-chips" aria-label="Applied filters" hidden></ul>
-          <p class="filter-status" id="filter-status" aria-live="polite"></p>
+        <!-- Active filters can be cleared individually. -->
+        <div class="filter-summary" id="filter-summary" hidden>
+          <ul class="filter-chips" id="filter-chips" aria-label="Active filters"></ul>
         </div>
 
         <!-- [EDIT] Bảng xếp hạng: tiêu đề cột bấm được để sort tăng/giảm, thân bảng do JS render. Scope Country đổi nhãn cột sang Country / Total rating / Total solved / Competitors -->
