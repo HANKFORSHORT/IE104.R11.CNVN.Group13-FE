@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Five Solves achievement</title>
+  <circle cx="80" cy="85" r="69" fill="#5551C4"/>
+  <circle cx="80" cy="78" r="69" fill="#6C6CE0" stroke="#EAE1C8" stroke-width="3"/>
+  <circle cx="80" cy="78" r="57" fill="#241F3D" stroke="#A9A6F0" stroke-width="2"/>
+  <path d="M80 36 113 59 101 105H59L47 59Z" fill="#D3AD5C" stroke="#EAE1C8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M80 45 103 62 94 96H66L57 62Z" fill="#241F3D"/>
+  <text x="80" y="87" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="#EAE1C8">5</text>
+  <circle cx="41" cy="36" r="3" fill="#EAE1C8"/>
+  <circle cx="119" cy="36" r="3" fill="#EAE1C8"/>
+  <circle cx="32" cy="94" r="3" fill="#EAE1C8"/>
+  <circle cx="128" cy="94" r="3" fill="#EAE1C8"/>
+  <circle cx="80" cy="129" r="3" fill="#EAE1C8"/>
+</svg>

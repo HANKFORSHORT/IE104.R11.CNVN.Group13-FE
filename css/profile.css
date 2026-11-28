@@ -595,12 +595,25 @@
 }
 
 .pf-badge {
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.pf-badge img {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  object-fit: contain;
 }
 
 .pf-badge:hover {
-  box-shadow: var(--focus-ring);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.pf-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
