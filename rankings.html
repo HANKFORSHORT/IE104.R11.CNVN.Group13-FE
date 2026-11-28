@@ -49,10 +49,8 @@
         <form class="rankings-filter" id="ranking-filter" aria-label="Filter rankings">
           <div class="filter-field filter-scope">
             <span class="filter-label" id="scope-label">Scope</span>
-            <!-- [EDIT] Friends chỉ hiện khi đã đăng nhập (rankings.js bỏ thuộc tính hidden qua isLoggedIn()); Country = bảng xếp hạng theo quốc gia -->
             <div class="scope-options" role="radiogroup" aria-labelledby="scope-label">
               <label class="scope-option"><input type="radio" name="scope" value="global" checked /><span>Global</span></label>
-              <label class="scope-option" data-requires-auth hidden><input type="radio" name="scope" value="friends" /><span>Friends</span></label>
               <label class="scope-option"><input type="radio" name="scope" value="country" /><span>Country</span></label>
             </div>
           </div>
