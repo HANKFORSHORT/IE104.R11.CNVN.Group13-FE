@@ -13,7 +13,6 @@
   <script src="js/session.js"></script>
   <script src="js/main.js"></script>
   <!-- [EDIT] Thêm script xử lý sort / filter / phân trang cho trang Rankings -->
-  <script src="js/user-data.js"></script>
   <script src="js/rankings.js" defer></script>
 </head>
 <body>
@@ -40,7 +39,7 @@
             <p>See who is leading the field and track the ratings, progress, and momentum of the Astra community.</p>
           </div>
           <!-- [EDIT] Thêm id để JS cập nhật theo kỳ xếp hạng đang chọn -->
-          <div class="season-note" id="season-note">Season 04 · Updated 2m ago</div>
+          <div class="season-note" id="season-note">Current ratings</div>
         </header>
 
         <!-- [EDIT] Podium: nội dung do rankings.js render theo bộ lọc hiện tại (top 3 theo rating) -->
@@ -60,17 +59,10 @@
 
           <div class="filter-field filter-search">
             <label class="filter-label" for="ranking-search" id="search-label">Competitor</label>
-            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or city" autocomplete="off" />
+            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or country" autocomplete="off" />
           </div>
 
-          <div class="filter-field">
-            <label class="filter-label" for="ranking-period">Ranking period</label>
-            <select id="ranking-period" name="period">
-              <option value="s04" selected>Season 04</option>
-              <option value="s03">Season 03</option>
-              <option value="all">All time</option>
-            </select>
-          </div>
+          <input type="hidden" name="period" value="all" />
 
           <div class="filter-field">
             <label class="filter-label" for="ranking-region">Region</label>
@@ -95,6 +87,7 @@
         </div>
 
         <!-- [EDIT] Bảng xếp hạng: tiêu đề cột bấm được để sort tăng/giảm, thân bảng do JS render. Scope Country đổi nhãn cột sang Country / Total rating / Total solved / Competitors -->
+        <p id="ranking-load-status" role="status" aria-live="polite"></p>
         <div class="ranking-table-wrap">
           <table class="ranking-table" id="ranking-table">
             <caption class="sr-only" id="ranking-caption">Astra competitor rankings. Use the column headers to sort.</caption>

@@ -25,7 +25,7 @@
     const name = {
       USERNAME_TAKEN: "username", INVALID_USERNAME: "username",
       INVALID_DISPLAY_NAME: "displayName", INVALID_BIO: "bio",
-      INVALID_AVATAR_URL: "avatarUrl", INVALID_COUNTRY: "country"
+      INVALID_COUNTRY: "country"
     }[error.code];
     if (name && form.elements[name]) {
       fieldError(form.elements[name], error.message);
@@ -52,7 +52,6 @@
     profileForm.elements.displayName.value = profile.displayName || "";
     profileForm.elements.email.value = profile.email || "";
     profileForm.elements.bio.value = profile.bio || "";
-    profileForm.elements.avatarUrl.value = profile.avatarUrl || "";
     profileForm.elements.country.value = profile.country || "";
     preferencesForm.elements.emailNotifications.checked =
       profile.settings.isEmailNotificationEnabled;
@@ -67,7 +66,6 @@
         username: profileForm.elements.username.value.trim(),
         displayName: profileForm.elements.displayName.value.trim() || null,
         bio: profileForm.elements.bio.value.trim() || null,
-        avatarUrl: profileForm.elements.avatarUrl.value.trim() || null,
         country: profileForm.elements.country.value.trim().toUpperCase() || null
       };
       const button = profileForm.querySelector('[type="submit"]');

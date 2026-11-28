@@ -74,15 +74,16 @@
 }
 
 .ws-state[data-state="upcoming"] {
-  color: var(--ws-warn);
+  color: #fbbf6a;
 }
 
-.ws-state[data-state="running"] {
-  color: var(--ws-ok);
+.ws-state[data-state="running"],
+.ws-state[data-state="practice"] {
+  color: #6ee7a0;
 }
 
 .ws-state[data-state="ended"] {
-  color: var(--ws-mute);
+  color: #a8a3c0;
 }
 
 .ws-status {
