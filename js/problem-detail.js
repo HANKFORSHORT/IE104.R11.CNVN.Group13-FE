@@ -35,7 +35,6 @@
   let loadingFile = false;
   let submissions = [];
   let fetchingSubmissions = false;
-  let pollingTimer;
   const apiBase = window.CONFIG.API_BASE_URL;
   const requestTimeout = window.CONFIG.REQUEST_TIMEOUT || 60000;
 
@@ -169,16 +168,7 @@
       const stateLabel = status === "queued" || status === "pending" ? "Pending" : status === "running" ? "Running" : status === "failed" && !verdict ? "Failed" : (verdictNames[verdict] || verdict || status);
       badge.textContent = stateLabel + (submission.score != null ? " · " + submission.score + "/100" : "");
       statusCell.appendChild(badge);
-      const sourceCell = document.createElement("td");
-      const download = document.createElement("button");
-      download.type = "button";
-      download.className = "pd-text-button";
-      download.textContent = "Download";
-      download.setAttribute("aria-label", "Download " + langLabel + " source submitted " + time.textContent);
-      if (submission.code || submission.source_code) download.addEventListener("click", function () { downloadCode(submission.code || submission.source_code, submission.language); });
-      else { download.disabled = true; download.title = "Source code is not included by the submissions API."; }
-      sourceCell.appendChild(download);
-      row.append(timeCell, languageCell, statusCell, sourceCell);
+      row.append(timeCell, languageCell, statusCell);
       list.appendChild(row);
     });
   }
@@ -186,20 +176,26 @@
   async function loadSubmissions() {
     if (fetchingSubmissions) return;
     fetchingSubmissions = true;
-    clearTimeout(pollingTimer);
+    document.getElementById("pd-submissions-empty").hidden = true;
+    document.getElementById("pd-submissions-table").hidden = true;
     historyStatus.textContent = "Loading submissions…";
     try {
-      const response = await fetch(apiBase + "/api/submissions?problem_slug=" + encodeURIComponent(slug), { credentials: "include", headers: { Accept: "application/json" } });
-      const result = await response.json().catch(function () { return {}; });
-      if (response.status === 401) { historyStatus.textContent = "Please log in to view your submissions."; return; }
-      if (!response.ok || result.success === false) throw new Error(result.message || "HTTP " + response.status);
-      const data = result.data || result;
-      submissions = (Array.isArray(data) ? data : (data.items || [])).filter(function (item) { return !item.problem_slug && !item.problemSlug || (item.problem_slug || item.problemSlug) === slug; });
+      const matching = [];
+      let cursor = null;
+      do {
+        const path = "/api/v1/me/submissions?limit=100" +
+          (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
+        const page = await AstraAPI.request(path);
+        matching.push(...page.items.filter(function (item) { return item.problemSlug === slug; }));
+        cursor = page.nextCursor;
+      } while (cursor);
+      submissions = matching;
       renderSubmissions();
       historyStatus.textContent = "Submissions synced from your account.";
-      if (submissions.some(function (item) { return ["queued", "pending", "running"].includes(String(item.status).toLowerCase()); })) pollingTimer = setTimeout(loadSubmissions, 2500);
     } catch (error) {
-      historyStatus.textContent = "Could not load submissions: " + (error.message || "network error");
+      historyStatus.textContent = error.status === 404
+        ? "Submission history is unavailable from the backend."
+        : "Could not load submissions: " + error.message;
     } finally { fetchingSubmissions = false; }
   }
 
@@ -231,7 +227,6 @@
       submitStatus.textContent = "Submission judged successfully.";
       history.replaceState(null, "", location.pathname + location.search + "#submissions");
       showSection(true);
-      await loadSubmissions();
     } catch (error) {
       submitStatus.textContent = "Submission failed: " + (error.message || "network error. Check your connection and try again.");
     } finally {
