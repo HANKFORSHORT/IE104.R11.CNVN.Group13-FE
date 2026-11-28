@@ -121,10 +121,13 @@
 
 .ws-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: .8rem;
 }
 
 .ws-form label {
+  min-width: 0;
   font-size: .85rem;
   font-weight: 600;
   display: grid;
@@ -132,12 +135,19 @@
 }
 
 .ws-form select, .ws-form textarea {
+  width: 100%;
+  min-width: 0;
   font: inherit;
   padding: .55rem .7rem;
   border: 1px solid var(--ws-field-border);
   border-radius: 6px;
   background-color: var(--ws-field-bg);
   color: var(--ws-field-text);
+}
+
+.ws-form .btn {
+  width: 100%;
+  min-width: 0;
 }
 
 .ws-form select option {

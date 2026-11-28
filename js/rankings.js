@@ -6,15 +6,13 @@
   const DEFAULTS = { scope: 'global', q: '', period: 'all', region: 'all' };
   const PERIOD_LABELS = { all: 'Current rating' };
   const REGION_LABELS = { all: 'All regions', vietnam: 'Vietnam', apac: 'Asia Pacific', europe: 'Europe' };
-  const SCOPE_LABELS = { global: 'Global', friends: 'Friends', country: 'Country' };
+  const SCOPE_LABELS = { global: 'Global', country: 'Country' };
   const FIRST_DIR = { rank: 'asc', name: 'asc', rating: 'desc', solved: 'desc', change: 'desc' };
   const COUNTRY_CODES = {
     'Vietnam': 'VN', 'Japan': 'JP', 'South Korea': 'KR', 'Singapore': 'SG',
     'Poland': 'PL', 'India': 'IN', 'Thailand': 'TH', 'Germany': 'DE',
     'United Kingdom': 'GB', 'France': 'FR', 'Brazil': 'BR'
   };
-
-  const isLoggedIn = () => AstraAuth.isLoggedIn();
 
   const COUNTRY_NAMES = { VN: 'Vietnam', JP: 'Japan', KR: 'South Korea', SG: 'Singapore',
     PL: 'Poland', IN: 'India', TH: 'Thailand', DE: 'Germany', GB: 'United Kingdom',
@@ -41,7 +39,6 @@
   const searchInput = $('ranking-search');
   const headCells = document.querySelectorAll('#ranking-table thead th');
   const sortBtns = document.querySelectorAll('#ranking-table .sort-btn');
-  const authOnly = form.querySelectorAll('[data-requires-auth]');
 
   /* ---------- State ---------- */
   let applied = Object.assign({}, DEFAULTS);
@@ -73,19 +70,6 @@
     syncSearchHint();
   }
   const same = (a, b) => Object.keys(DEFAULTS).every((k) => a[k] === b[k]);
-
-  /* ---------- Đăng nhập: ẩn / hiện Friends ---------- */
-  function refreshAuth() {
-    const logged = isLoggedIn();
-    authOnly.forEach((el) => { el.hidden = !logged; });
-    if (logged) return;
-    if (form.elements.scope.value === 'friends') form.elements.scope.value = 'global';
-    if (applied.scope === 'friends') {
-      applied.scope = 'global';
-      page = 1;
-      render();
-    }
-  }
 
   // Nhãn + gợi ý ô tìm kiếm đổi theo scope đang chọn
   function syncSearchHint() {
@@ -129,7 +113,6 @@
       rows = Array.from(map.values()).filter((e) => !q || e.title.toLowerCase().includes(q));
     } else {
       rows = COMPETITORS.filter((c) => {
-        if (f.scope === 'friends' && !c.friend) return false;
         if (!regionOk(c, f.region)) return false;
         if (q && !(c.handle + ' ' + (c.name || '') + ' ' + c.place).toLowerCase().includes(q)) return false;
         return true;
@@ -341,9 +324,6 @@
   prevBtn.addEventListener('click', () => { page -= 1; render(); });
   nextBtn.addEventListener('click', () => { page += 1; render(); });
 
-  // [EDIT] Đăng nhập / đăng xuất ở tab khác thì cập nhật Friends ngay
-  document.addEventListener('astra:auth-change', refreshAuth);
-
   async function loadRankings() {
     const loading = $('ranking-load-status');
     loading.textContent = 'Loading rankings…';
@@ -355,7 +335,7 @@
         return {
           handle: item.username, initials: item.username.slice(0, 2).toUpperCase(),
           name: item.displayName, place: country, country,
-          region: item.region || '', friend: item.friend,
+          region: item.region || '',
           stats: { all: { rating: item.rating, solved: item.solvedCount, change: null } }
         };
       });
@@ -365,11 +345,9 @@
       loadError = error.message;
       loading.textContent = 'Could not load rankings. ' + error.message;
     }
-    refreshAuth();
     render();
   }
 
-  refreshAuth();
   syncSearchHint();
   loadRankings();
 })();

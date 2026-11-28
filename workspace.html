@@ -54,7 +54,8 @@
           </div>
 
           <h3 style="margin-top:2rem;">Your submissions</h3>
-          <p>Recent submissions saved from the problem editor in this browser. These submissions have not been judged.</p>
+          <p>Submissions for this problem set, including judged results and drafts saved in this browser.</p>
+          <p id="wsSubmissionStatus" class="collection-status" role="status"></p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -71,7 +72,7 @@
             <p style="font-size:.9rem;margin-bottom:.6rem;">Status: <strong id="wsPart">Not registered</strong></p>
             <div class="ws-score">
               <div><strong id="wsAttempted">0</strong>Problems attempted</div>
-              <div><strong id="wsSaved">0</strong>Saved submissions</div>
+              <div><strong id="wsSaved">0</strong>Submissions</div>
             </div>
             <button type="button" class="btn btn-primary btn-block" id="wsRegister" data-requires-auth style="margin-top:1.1rem;">Register for round</button>
             <p class="ws-msg" id="wsPartMsg" style="margin:.6rem 0 0;"></p>
