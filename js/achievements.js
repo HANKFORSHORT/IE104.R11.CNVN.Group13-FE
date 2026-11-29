@@ -51,6 +51,7 @@
       $("#achievementOwnAvatar").hidden = true;
       const avatar = $("#achievementPublicAvatar");
       avatar.textContent = handle.slice(0, 2).toUpperCase();
+      avatar.setAttribute("aria-hidden", "true");
       avatar.hidden = false;
       const back = $("#achievementBack");
       back.dataset.href = profileUrl;
@@ -77,8 +78,11 @@
       $("#achievementDescription").textContent = badge.description;
       $("#achievementRequirement").textContent = badge.requirement;
       $("#achievementEvidence").textContent = "Earned on Astra";
-      $("#achievementDate").dateTime = badge.earnedAt;
-      $("#achievementDate").textContent = date(badge.earnedAt);
+      const earnedDate = document.createElement("time");
+      earnedDate.id = "achievementDate";
+      earnedDate.dateTime = badge.earnedAt;
+      earnedDate.textContent = date(badge.earnedAt);
+      $("#achievementDate").replaceWith(earnedDate);
       AstraUI.openDialog(dialog, list.querySelector('[data-achievement="' + badge.code + '"]'));
     }
     earned.forEach((badge) => {

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Settings · Astra</title>
-  <meta name="description" content="Edit your Astra profile, change your password and manage account preferences." />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/problems.css" />
-  <link rel="stylesheet" href="css/account.css" />
+  <meta name="description" content="Edit your Astra profile, change your password and manage account preferences.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/problems.css">
+  <link rel="stylesheet" href="css/account.css">
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
@@ -45,23 +45,23 @@
             <div class="panel-body">
           <div class="field">
             <label class="field-label" for="username">Username</label>
-            <input class="field-input" type="text" id="username" name="username" aria-invalid="false" aria-describedby="username-error username-hint" maxlength="40" autocomplete="username" />
+            <input class="field-input" type="text" id="username" name="username" aria-invalid="false" aria-describedby="username-error username-hint" maxlength="40" autocomplete="username">
             <p class="field-hint" id="username-hint">Use 3–40 letters, numbers, underscores or hyphens.</p>
             <p class="field-error" id="username-error" role="alert"></p>
           </div>
           <div class="field">
             <label class="field-label" for="display-name">Display name</label>
-            <input class="field-input" type="text" id="display-name" name="displayName" aria-invalid="false" aria-describedby="display-name-error" maxlength="40" autocomplete="name" />
+            <input class="field-input" type="text" id="display-name" name="displayName" aria-invalid="false" aria-describedby="display-name-error" maxlength="40" autocomplete="name">
             <p class="field-error" id="display-name-error" role="alert"></p>
           </div>
           <div class="field">
             <label class="field-label" for="settings-email">Email</label>
-            <input class="field-input" type="email" id="settings-email" name="email" aria-invalid="false" aria-describedby="settings-email-error" autocomplete="email" readonly />
+            <input class="field-input" type="email" id="settings-email" name="email" aria-invalid="false" aria-describedby="settings-email-error" autocomplete="email" readonly>
             <p class="field-error" id="settings-email-error" role="alert"></p>
           </div>
           <div class="field">
             <label class="field-label" for="country-code">Country code</label>
-            <input class="field-input" type="text" id="country-code" name="country" aria-invalid="false" aria-describedby="country-code-error" maxlength="2" placeholder="VN" />
+            <input class="field-input" type="text" id="country-code" name="country" aria-invalid="false" aria-describedby="country-code-error" maxlength="2" placeholder="VN">
             <p class="field-error" id="country-code-error" role="alert"></p>
           </div>
           <div class="field">
@@ -86,17 +86,17 @@
             <div class="panel-body">
           <div class="field">
             <label class="field-label" for="current-password">Current password</label>
-            <input class="field-input" type="password" id="current-password" name="current" aria-invalid="false" aria-describedby="current-password-error" autocomplete="current-password" required />
+            <input class="field-input" type="password" id="current-password" name="current" aria-invalid="false" aria-describedby="current-password-error" autocomplete="current-password" required>
             <p class="field-error" id="current-password-error" role="alert"></p>
           </div>
           <div class="field">
             <label class="field-label" for="new-password">New password</label>
-            <input class="field-input" type="password" id="new-password" name="password" aria-invalid="false" aria-describedby="new-password-error" autocomplete="new-password" required />
+            <input class="field-input" type="password" id="new-password" name="password" aria-invalid="false" aria-describedby="new-password-error" autocomplete="new-password" required>
             <p class="field-error" id="new-password-error" role="alert"></p>
           </div>
           <div class="field">
             <label class="field-label" for="confirm-password">Re-type new password</label>
-            <input class="field-input" type="password" id="confirm-password" name="confirm" aria-invalid="false" aria-describedby="confirm-password-error" autocomplete="new-password" required />
+            <input class="field-input" type="password" id="confirm-password" name="confirm" aria-invalid="false" aria-describedby="confirm-password-error" autocomplete="new-password" required>
             <p class="field-error" id="confirm-password-error" role="alert"></p>
           </div>
             </div>
@@ -113,8 +113,8 @@
               <p>Choose what Astra emails you and what others can see.</p>
             </div>
             <div class="panel-body">
-              <label class="check"><input type="checkbox" name="emailNotifications" checked /> Email me about contests and replies</label>
-              <label class="check"><input type="checkbox" name="publicProfile" checked /> Make my profile public</label>
+              <label class="check"><input type="checkbox" name="emailNotifications" checked> Email me about contests and replies</label>
+              <label class="check"><input type="checkbox" name="publicProfile" checked> Make my profile public</label>
             </div>
             <div class="panel-foot">
               <button type="submit" class="btn btn-primary">Save preferences</button>

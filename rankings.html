@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rankings · Astra</title>
-  <meta name="description" content="Track Astra competitors, ratings, solved problems, and recent ranking changes." />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/rankings.css" />
+  <meta name="description" content="Track Astra competitors, ratings, solved problems, and recent ranking changes.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rankings.css">
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
@@ -43,24 +43,24 @@
         </header>
 
         <!-- [EDIT] Podium: nội dung do rankings.js render theo bộ lọc hiện tại (top 3 theo rating) -->
-        <section class="podium" id="ranking-podium" aria-label="Top three competitors"></section>
+        <div class="podium" id="ranking-podium" role="group" aria-label="Top three competitors"></div>
 
         <!-- Ranking filters update results as soon as a value changes. -->
         <form class="rankings-filter" id="ranking-filter" aria-label="Filter rankings">
           <div class="filter-field filter-scope">
             <span class="filter-label" id="scope-label">Scope</span>
             <div class="scope-options" role="radiogroup" aria-labelledby="scope-label">
-              <label class="scope-option"><input type="radio" name="scope" value="global" checked /><span>Global</span></label>
-              <label class="scope-option"><input type="radio" name="scope" value="country" /><span>Country</span></label>
+              <label class="scope-option"><input type="radio" name="scope" value="global" checked><span>Global</span></label>
+              <label class="scope-option"><input type="radio" name="scope" value="country"><span>Country</span></label>
             </div>
           </div>
 
           <div class="filter-field filter-search">
             <label class="filter-label" for="ranking-search" id="search-label">Competitor</label>
-            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or country" autocomplete="off" />
+            <input type="search" id="ranking-search" name="q" placeholder="Handle, name or country" autocomplete="off">
           </div>
 
-          <input type="hidden" name="period" value="all" />
+          <input type="hidden" name="period" value="all">
 
           <div class="filter-field">
             <label class="filter-label" for="ranking-region">Region</label>

@@ -139,7 +139,7 @@
   border-top-color: var(--sandy);
 }
 
-.about-value strong {
+.about-value h3 {
   display: block;
   margin-bottom: 0.45rem;
   color: var(--brand);

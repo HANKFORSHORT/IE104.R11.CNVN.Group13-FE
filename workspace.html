@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workspace · Round 118 · Astra</title>
-  <meta name="description" content="" />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/contest.css">
   <link rel="stylesheet" href="css/table.css">
@@ -46,7 +46,7 @@
       <div class="container two-col problem-set-layout">
 
         <div>
-          <h3>Problems (<span id="wsProblemCount">—</span>)</h3>
+          <h2 class="ws-list-heading">Problems (<span id="wsProblemCount">—</span>)</h2>
           <p id="wsProblemsStatus" class="collection-status" role="status">Loading problems…</p>
           <div class="table-wrap">
             <table class="data-table">
@@ -57,7 +57,7 @@
             </table>
           </div>
 
-          <h3 style="margin-top:2rem;">Your submissions</h3>
+          <h2 class="ws-list-heading" style="margin-top:2rem;">Your submissions</h2>
           <p>Submissions for this problem set, including judged results and drafts saved in this browser.</p>
           <p id="wsSubmissionStatus" class="collection-status" role="status"></p>
           <div class="table-wrap">
@@ -72,7 +72,7 @@
 
         <aside>
           <div class="card">
-            <h4>Your participation</h4>
+            <h2 class="ws-panel-heading">Your participation</h2>
             <p style="font-size:.9rem;margin-bottom:.6rem;">Status: <strong id="wsPart">Not registered</strong></p>
             <div class="ws-score">
               <div><strong id="wsAttempted">0</strong>Problems attempted</div>
@@ -83,7 +83,7 @@
           </div>
 
           <div class="card" style="margin-top:1.2rem;">
-            <h4>Submit a solution</h4>
+            <h2 class="ws-panel-heading">Submit a solution</h2>
             <form class="ws-form" id="wsForm" novalidate>
               <label>Problem
                 <select id="wsProblemSel"></select>

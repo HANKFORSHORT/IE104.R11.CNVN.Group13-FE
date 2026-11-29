@@ -13,6 +13,9 @@
 
 [data-theme="dark"] .card-icon { background: rgba(143, 168, 115,0.18); }
 .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.problem-set-heading { font-size: var(--step-2); }
+.problem-set-action-heading { font-size: var(--step-1); }
+.card .featured-contest-heading { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .card p { font-size: 0.94rem; margin-bottom: 0; }
 
 .avatar-stack { display: flex; }

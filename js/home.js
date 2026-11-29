@@ -22,8 +22,10 @@
     const row = document.createElement("tr");
     const cell = document.createElement("td");
     cell.colSpan = 5;
-    cell.setAttribute("role", "status");
-    cell.textContent = message;
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    status.textContent = message;
+    cell.appendChild(status);
     row.appendChild(cell);
     tableBody.replaceChildren(row);
   }

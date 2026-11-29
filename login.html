@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in · Astra</title>
-  <meta name="description" content="" />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/auth.css" />
+  <meta name="description" content="">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
@@ -20,9 +20,9 @@
   <span data-include="theme-toggle" data-class="auth-theme-toggle"></span>
 
   <main class="auth-page">
-    <section class="auth-card-signin" aria-labelledby="auth-title">
+    <div class="auth-card-signin">
       <a class="auth-logo" href="index.html" aria-label="Astra home">
-        <img src="images/logo.svg" alt="" width="64" height="64" />
+        <img src="images/logo.svg" alt="" width="64" height="64">
       </a>
       <h1 class="auth-title" id="auth-title">Sign in to Astra</h1>
 
@@ -31,14 +31,14 @@
       <form class="auth-form" data-auth-form="login" novalidate>
         <div class="auth-field" id="wrap-identifier">
           <label for="email" class="auth-label">Email address</label>
-          <input type="email" id="email" name="email" class="auth-input" placeholder="Email address" autocomplete="email" aria-invalid="false" aria-describedby="email-error" required aria-required="true" />
+          <input type="email" id="email" name="email" class="auth-input" placeholder="Email address" autocomplete="email" aria-invalid="false" aria-describedby="email-error" required>
           <p class="auth-error" id="email-error"></p>
         </div>
 
         <div class="auth-field" id="wrap-password">
           <label for="password" class="auth-label">Password</label>
           <div class="auth-password">
-            <input type="password" id="password" name="password" class="auth-input" placeholder="Enter your password" autocomplete="current-password" aria-invalid="false" aria-describedby="password-error" required aria-required="true" />
+            <input type="password" id="password" name="password" class="auth-input" placeholder="Enter your password" autocomplete="current-password" aria-invalid="false" aria-describedby="password-error" required>
             <span data-include="password-toggle"></span>
           </div>
           <p class="auth-error" id="password-error"></p>
@@ -47,7 +47,7 @@
         <p class="auth-help">Forgot password? <a class="auth-link" href="forgot-password.html">Change password</a></p>
 
         <label class="auth-check">
-          <input type="checkbox" name="remember" />
+          <input type="checkbox" name="remember">
           Keep me signed in
         </label>
 
@@ -56,7 +56,7 @@
 
         <div data-include="auth-social"></div>
       </form>
-    </section>
+    </div>
   </main>
   <div data-include="auth-popup"></div>
 </body>

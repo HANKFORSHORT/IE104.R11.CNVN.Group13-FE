@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contest · Astra</title>
-  <meta name="description" content="" />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contest.css">
     <link rel="stylesheet" href="css/table.css">
@@ -41,10 +41,10 @@
     <section class="section" style="padding-top: 2.5rem">
             <div class="container two-col problem-set-layout" style="align-items: start; ">
                 <div>
-                    <h3>About this round</h3>
+                    <h2 class="problem-set-heading">About this round</h2>
                     <p><span data-set-field="count">—</span> problems selected from the Astra problemset. Open a problem to read its statement, or use the workspace to prepare your solutions.</p>
 
-                    <h3 style="margin-top:2rem;">Problems</h3>
+                    <h2 class="problem-set-heading" style="margin-top:2rem;">Problems</h2>
                     <p id="set-problems-status" class="collection-status" role="status"></p>
                     <div class="table-wrap">
                         <table class="data-table">
@@ -60,7 +60,7 @@
                         </table>
                     </div>
 
-                    <h3 style="margin-top:2rem;">Rules</h3>
+                    <h2 class="problem-set-heading" style="margin-top:2rem;">Rules</h2>
                     <ul style="display:flex;flex-direction:column;gap:0.6rem;color:var(--text-muted);font-size:0.94rem;">
                         <li>&mdash; Registration status is saved only in this browser.</li>
                         <li>&mdash; The workspace timer is a local sample interaction.</li>
@@ -70,7 +70,7 @@
 
                 <aside>
                     <div class="card">
-                    <h4 id="contestActionTitle">Round status</h4>
+                    <h2 class="problem-set-action-heading" id="contestActionTitle">Round status</h2>
                     <p id="contestActionDescription" style="font-size:0.9rem;">Checking schedule…</p>
                     <button type="button" id="registerBtn" data-requires-auth class="btn btn-primary btn-block" hidden>Register for round</button>
                     <a class="btn btn-secondary btn-block" data-workspace-link data-requires-auth hidden>Open workspace</a>
@@ -82,7 +82,7 @@
 
         <dialog class="site-dialog auth-dialog" id="registerModal" aria-labelledby="registerTitle">
       <div class="dialog-body">
-            <h3 id="registerTitle">Confirm registration</h3>
+            <h2 id="registerTitle">Confirm registration</h2>
             <p>Bạn chắc chắn muốn đăng ký <strong data-set-field="title">this contest</strong>?</p>
             <p class="modal-note"><span data-set-field="start">Loading schedule…</span>. Đăng ký đóng 5 phút trước khi round bắt đầu.</p>
             <div class="modal-actions">

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Achievements · Astra</title>
-  <meta name="description" content="View achievements earned by Astra competitors." />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/problems.css" />
-  <link rel="stylesheet" href="css/account.css" />
+  <meta name="description" content="View achievements earned by Astra competitors.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/problems.css">
+  <link rel="stylesheet" href="css/account.css">
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
@@ -24,9 +24,9 @@
     </div></div>
     <section class="account-section"><div class="container achievement-layout" id="achievementContent">
       <aside class="achievement-profile" aria-label="Achievement owner">
-        <img id="achievementOwnAvatar" src="images/logo.svg" alt="Your profile picture" width="200" height="200" />
-        <span class="avatar achievement-avatar" id="achievementPublicAvatar" aria-hidden="true" hidden></span>
-        <h2 id="achievementHandle"></h2>
+        <img id="achievementOwnAvatar" src="images/logo.svg" alt="Your profile picture" width="200" height="200">
+        <span class="avatar achievement-avatar" id="achievementPublicAvatar" hidden></span>
+        <h2 id="achievementHandle">Loading profile…</h2>
         <a class="btn btn-secondary btn-sm" id="achievementProfile" href="profile.html">View profile</a>
         <span id="achievementBack" data-include="back-link" data-href="profile.html" data-label="to profile"></span>
       </aside>
@@ -43,11 +43,11 @@
   </main>
   <dialog class="site-dialog achievement-dialog" id="achievementDialog" aria-labelledby="achievementTitle" aria-describedby="achievementDescription">
     <div class="dialog-topbar"><button type="button" class="btn btn-secondary btn-sm" data-dialog-close>Close</button></div>
-    <div class="achievement-art"><img id="achievementArt" alt="" width="144" height="144" /></div>
+    <div class="achievement-art"><img id="achievementArt" src="images/logo.svg" alt="" width="144" height="144"></div>
     <div class="dialog-body">
-      <h2 id="achievementTitle"></h2><p id="achievementDescription"></p>
+      <h2 id="achievementTitle">Achievement details</h2><p id="achievementDescription"></p>
       <h3>How to earn it</h3><p id="achievementRequirement"></p>
-      <div class="achievement-history"><h3>History</h3><p class="achievement-earned">Unlocked · <time id="achievementDate"></time></p><p id="achievementEvidence"></p></div>
+      <div class="achievement-history"><h3>History</h3><p class="achievement-earned">Unlocked · <span id="achievementDate"></span></p><p id="achievementEvidence"></p></div>
     </div>
   </dialog>
   <div data-include="footer"></div>

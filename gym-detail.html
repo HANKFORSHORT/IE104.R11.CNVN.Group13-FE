@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gym · Astra</title>
-  <meta name="description" content="" />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/contest.css">
   <link rel="stylesheet" href="css/table.css">
@@ -47,10 +47,10 @@
 
         <div class="two-col problem-set-layout">
           <div>
-            <h3>About this training</h3>
+            <h2 class="problem-set-heading">About this training</h2>
             <p>An unrated training set built from retired rounds and community mashups. Run it solo or race a friend &mdash; nothing here touches your rating.</p>
 
-            <h3 style="margin-top:2rem;">Problems</h3>
+            <h2 class="problem-set-heading" style="margin-top:2rem;">Problems</h2>
             <p id="set-problems-status" class="collection-status" role="status"></p>
             <div class="table-wrap">
               <table class="data-table">
@@ -66,7 +66,7 @@
               </table>
             </div>
 
-            <h3 style="margin-top:2rem;">Rules</h3>
+            <h2 class="problem-set-heading" style="margin-top:2rem;">Rules</h2>
             <ul style="display:flex;flex-direction:column;gap:0.6rem;color:var(--text-muted);font-size:0.94rem;">
               <li>&mdash; The clock starts when you press "Start virtual run" and stops after <span data-set-field="duration">the training duration</span>.</li>
               <li>&mdash; The timer is kept when you return to the workspace.</li>
@@ -76,7 +76,7 @@
 
           <aside>
             <div class="card">
-              <h4>Ready to run?</h4>
+              <h2 class="problem-set-action-heading">Ready to run?</h2>
               <p style="font-size:0.9rem;">The clock starts as soon as you begin. Pick solo, or invite a friend to race.</p>
               <a href="#start" class="btn btn-primary btn-block" data-requires-auth>Start virtual run</a>
               <a href="#race" class="btn btn-secondary btn-block" style="margin-top:0.7rem;" data-requires-auth>Race a friend</a>
@@ -91,7 +91,7 @@
   <!-- Popups: opened by gym-detail.js from the #start / #race links above -->
   <dialog class="site-dialog auth-dialog" id="start-dialog" aria-labelledby="start-dialog-title">
     <div class="dialog-body">
-      <h3 id="start-dialog-title">Confirm virtual run</h3>
+      <h2 id="start-dialog-title">Confirm virtual run</h2>
       <p>Are you sure you want to start the virtual run <strong data-set-field="title">this training</strong>?</p>
       <p class="modal-note"><span data-set-field="count">—</span> problems · <span data-set-field="duration">—</span> · Unrated. The clock starts as soon as you confirm, and your rating is never affected.</p>
 
