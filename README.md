@@ -1,18 +1,23 @@
 ## 1. Cấu trúc thư mục
 
-```
-Project/
-├── components/
-│   ├── header.html
-│   └── footer.html
+```text
+front_end/
+├── index.html              # trang chủ
+├── *.html                  # các trang chức năng và nội dung
+├── template.html           # khung trang dùng chung
+├── components/             # header, footer, xác thực và các thành phần tái sử dụng
 ├── css/
-│   └── style.css 
-├── images/
-│   ├── logo.svg
-│   └── favicon.svg
+│   ├── style.css           # kiểu chung, biến màu, font và dark mode
+│   └── *.css               # kiểu riêng của từng trang hoặc nhóm trang
+├── images/                 # logo, biểu tượng và hình minh họa
 ├── js/
-│   └── main.js
-└── template.html        # khung trống: header + <main> + footer
+│   ├── config.js           # cấu hình địa chỉ API
+│   ├── api.js              # giao tiếp với backend
+│   ├── session.js          # trạng thái đăng nhập
+│   ├── main.js             # thành phần chung và chuyển theme
+│   └── *.js                # xử lý cho từng trang và nhóm chức năng
+├── docs/                   # tài liệu nội bộ của front-end
+└── README.md
 ```
 
 ## 2. Sơ đồ website (sitemap)
@@ -78,27 +83,27 @@ flowchart LR
 
 ## 3. Màu sắc và font
 
-Mọi màu và font nằm ở đầu `css/style.css` dưới dạng CSS variables. Dark mode chỉ ghi đè cùng tên biến trong `[data-theme="dark"]`.
+Các màu và font dùng chung được khai báo trong `css/style.css`. Các biến `--accent`, `--accent-2` và `--accent-3` lần lượt tham chiếu màu indigo, teal và sandy. Dark mode ghi đè các biến giao diện trong `[data-theme="dark"]`; một số trang còn có CSS riêng trong `css/`.
 
 | Biến | Màu | Dùng cho |
 |---|---|---|
-| `--indigo` | `#6C6CE0` | màu chủ đạo: nút, link, focus |
-| `--teal` | `#46D18A` | xanh "terminal": thành công, nhấn phụ |
-| `--sandy` | `#D3AD5C` | vàng: nhấn thứ ba |
-| `--peach` | `#EAE1C8` | chữ trên nền tối |
-| `--oxford` | `#1B1830` | nền footer, bề mặt tối |
-| `--orange` | `#B8544E` | chỉ dùng cho cảnh báo / nguy hiểm |
+| `--indigo` | `#6C6CE0` | màu nhấn chính (`--accent`), nút và liên kết |
+| `--teal` | `#46D18A` | màu nhấn phụ (`--accent-2`) |
+| `--sandy` | `#D3AD5C` | màu nhấn thứ ba (`--accent-3`) |
+| `--peach` | `#EAE1C8` | chữ và chi tiết trên nền tối |
+| `--oxford` | `#1B1830` | nền footer và các bề mặt tối |
+| `--orange` | `#B8544E` | cảnh báo và điểm nhấn trạng thái |
 
-| Theme | Nền | Chữ |
+| Theme | Nền `--bg` | Nền phụ `--bg-alt` | Panel `--bg-panel` | Chữ `--text` |
+|---|---|---|---|---|
+| Light | `#F7F7FB` | `#EFEFF6` | `#FFFFFF` | `#14131F` |
+| Dark | `#121022` | `#181530` | `#1B1830` | `#E8E6F2` |
+
+| Biến font | Font | Dùng cho |
 |---|---|---|
-| Light | `#F7F7FB` | `#14131F` |
-| Dark | `#121022` | `#E8E6F2` |
-
-| Font | Dùng cho |
-|---|---|
-| Space Grotesk | tiêu đề, logo chữ, nhãn |
-| Inter | nội dung thường |
-| Fraunces | câu trích / tagline (chữ serif nghiêng) |
+| `--font-display`, `--font-mono` | Space Grotesk | tiêu đề, nhãn và chữ kiểu mã |
+| `--font-body` | Inter | nội dung thường |
+| `--font-quote` | Fraunces | câu trích và tagline |
 
 Theme được lưu trong `localStorage` (khóa `astra-theme`); lần đầu truy cập sẽ theo cài đặt của hệ điều hành.
 
